@@ -38,7 +38,7 @@ python3 server.py
 
 ### 添加故事
 
-在 `content/stories/` 新建两个文件，例如 `marco-polo.en.md` 与 `marco-polo.zh.md`。开头几行写 `title`、`intro`、`years`（起止年份，公元前用负数）、`image`，还可写 `rulers`、`search`、`place`、`route`。空一行后写正文，段落之间空行。`## ` 为小标题，`- ` 为列表，`*文字*` 为斜体，`[文字](https://网址)` 为链接，`![说明](key)` 显示 `story_images.csv` 中的图片。
+在 `content/stories/` 新建两个文件，例如 `marco-polo.en.md` 与 `marco-polo.zh.md`。开头几行写 `title`、`intro`、`years`（起止年份，公元前用负数）、`image`，还可写 `banner`（某时期的画作）、`rulers`、`search`、`place`、`route`。空一行后写正文，段落之间空行。`## ` 为小标题，`- ` 为列表，`*文字*` 为斜体，`[文字](https://网址)` 为链接，`![说明](key)` 显示 `story_images.csv` 中的图片。
 
 ### 图片
 

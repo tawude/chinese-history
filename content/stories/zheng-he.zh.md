@@ -1,6 +1,7 @@
 title: 郑和：抵达非洲的船队
 intro: 哥伦布远航前约九十年，一位出身穆斯林家庭的宦官，率领着当时世界上最大的船队之一。后来，中国停下了脚步。
 years: 1371 1435
+period: ming
 image: giraffe
 rulers: ming-3 ming-5
 search: 郑和

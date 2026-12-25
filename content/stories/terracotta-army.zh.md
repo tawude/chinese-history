@@ -1,6 +1,7 @@
 title: 地下军团：兵马俑
 intro: 1974年，几位农民打井时挖出一颗陶制人头。他们发现了秦始皇的卫队，而皇帝的陵墓，至今没有打开。
 years: -246 1974
+period: qin
 image: soldier
 rulers: qin-1 qin-2
 search: 兵马俑

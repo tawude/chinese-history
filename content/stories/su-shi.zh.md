@@ -1,6 +1,7 @@
 title: 苏轼：不肯绝望的流放者
 intro: 他因诗险些丧命，一次比一次被贬得更远。可无论走到哪里，他都把日子过得有滋有味，并写进诗文。
 years: 1037 1101
+period: song
 image: sushi
 rulers: nsong-4 nsong-6 nsong-7
 search: 苏轼

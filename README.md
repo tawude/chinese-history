@@ -42,7 +42,7 @@ Years are whole numbers, and years BCE are negative (`-221`). `type` must be one
 
 ### Adding a story
 
-Make two files in `content/stories/`, such as `marco-polo.en.md` and `marco-polo.zh.md`. Each begins with lines for `title`, `intro`, `years` (first and last year, minus for BCE) and `image`, and if you like `rulers`, `search`, `place` and `route`. After an empty line comes the text, with empty lines between paragraphs. `## ` starts a heading, `- ` a list, `*words*` slants, `[words](https://address)` links, and `![caption](key)` shows a picture from `story_images.csv`.
+Make two files in `content/stories/`, such as `marco-polo.en.md` and `marco-polo.zh.md`. Each begins with lines for `title`, `intro`, `years` (first and last year, minus for BCE) and `image`, and if you like `banner` (a period's painting, which also files the story under that period; or `period` alone), `rulers`, `search`, `place` and `route`. After an empty line comes the text, with empty lines between paragraphs. `## ` starts a heading, `- ` a list, `*words*` slants, `[words](https://address)` links, and `![caption](key)` shows a picture from `story_images.csv`.
 
 ### Pictures
 

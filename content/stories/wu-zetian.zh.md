@@ -1,6 +1,7 @@
 title: 武则天如何成为皇帝
 intro: 她约十四岁入宫，五十年后亲自坐上龙椅，成为中国历史上唯一以自己名义称帝的女性。
 years: 624 705
+period: tang
 image: longmen
 rulers: tang-2 tang-3 tang-6
 search: 武则天

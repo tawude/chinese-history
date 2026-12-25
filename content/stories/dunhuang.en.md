@@ -1,6 +1,7 @@
 title: The secret room at Dunhuang
 intro: In 1900 a caretaker found a hidden door in a desert cave. Behind it lay tens of thousands of books that no one had read for nine hundred years.
 years: 366 1908
+period: tang
 image: mogao
 search: 敦煌
 place: Dunhuang

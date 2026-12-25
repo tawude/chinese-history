@@ -1,6 +1,7 @@
 title: An army for the dead
 intro: In 1974 farmers digging a well struck a clay head. They had found the guard of the First Emperor, and his tomb is still closed.
 years: -246 1974
+period: qin
 image: soldier
 rulers: qin-1 qin-2
 search: 兵马俑

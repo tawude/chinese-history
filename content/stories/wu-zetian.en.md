@@ -1,6 +1,7 @@
 title: How Wu Zetian became emperor
 intro: She entered the palace as a girl of about fourteen. Fifty years later she sat on the throne herself, the only woman in Chinese history to do so in her own name.
 years: 624 705
+period: tang
 image: longmen
 rulers: tang-2 tang-3 tang-6
 search: 武则天

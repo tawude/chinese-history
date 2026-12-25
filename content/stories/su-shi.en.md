@@ -1,6 +1,7 @@
 title: Su Shi, the exile who would not despair
 intro: He was nearly put to death for his poems, then sent further and further from home. Everywhere he went, he made life better and wrote about it.
 years: 1037 1101
+period: song
 image: sushi
 rulers: nsong-4 nsong-6 nsong-7
 search: 苏轼

@@ -1,6 +1,7 @@
 title: Zheng He and the ships that reached Africa
 intro: Ninety years before Columbus, a Muslim eunuch admiral led one of the largest fleets the world had seen. Then China stopped sailing.
 years: 1371 1435
+period: ming
 image: giraffe
 rulers: ming-3 ming-5
 search: 郑和

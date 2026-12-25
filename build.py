@@ -166,6 +166,8 @@ def read_stories(folder, images, rulers):
         for name in ("title", "intro", "years", "image"):
             if not fields.get(name):
                 problems.append(f"stories/{path.name}: the line '{name}: ...' is missing at the top")
+        if fields.get("banner") and not (ROOT / "site" / "art" / f"{fields['banner']}.webp").is_file():
+            problems.append(f"stories/{path.name}: there is no painting called {fields['banner']!r}")
         problems += [f"stories/{path.name}: unknown ruler {r!r}" for r in fields.get("rulers", "").split() if r not in rulers]
         stories.setdefault(key, {})[language] = fields | {"blocks": blocks}
     problems += [f"stories/{key}: needs both .en.md and .zh.md" for key, both in stories.items() if set(both) != {"en", "zh"}]

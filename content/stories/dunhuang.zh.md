@@ -1,6 +1,7 @@
 title: 敦煌密室之谜
 intro: 1900年，一位看守石窟的道士发现了一道暗门。门后，是数万卷尘封九百年的书。
 years: 366 1908
+period: tang
 image: mogao
 search: 敦煌
 place: Dunhuang
