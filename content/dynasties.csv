@@ -1,0 +1,18 @@
+﻿key,name_en,name_zh,short_en,short_zh,start,end
+neo,Neolithic and Xia,新石器·夏,"Neolithic, Xia",夏,-10000,-1601
+shang,Shang,商,Shang,商,-1600,-1046
+wzhou,Western Zhou,西周,Western Zhou,西周,-1046,-771
+ezhou,Eastern Zhou,东周,Eastern Zhou,东周,-770,-222
+qin,Qin,秦,Qin,秦,-221,-207
+han,Han,汉,Han,汉,-206,220
+six,Three Kingdoms to Northern and Southern Dynasties,三国两晋南北朝,Six Dynasties,六朝,220,589
+sui,Sui,隋,Sui,隋,581,618
+tang,Tang,唐,Tang,唐,618,907
+five,Five Dynasties and Ten Kingdoms,五代十国,Five Dynasties,五代,907,979
+song,Song,宋,Song,宋,960,1279
+ljx,"Liao, Jin and Western Xia",辽金西夏,"Liao, Jin, Xia",辽金夏,907,1234
+yuan,Yuan,元,Yuan,元,1271,1368
+ming,Ming,明,Ming,明,1368,1644
+qing,Qing,清,Qing,清,1644,1911
+roc,Republic,民国,Republic,民国,1912,1949
+prc,People's Republic,中华人民共和国,People's Republic,今,1949,2026

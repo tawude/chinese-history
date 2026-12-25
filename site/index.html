@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chinese history archive</title>
+<meta name="claude:search" content="A searchable library of Chinese history in English and Chinese (中国历史资料库). Read a short history of each period, search people, events, books, archives and museum objects on a blue timeline drawn as ink mountains, with old landscape paintings for every period, and read or search the full text of classical books and Tang poems. Switch language at the top. Save and export records.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@500;700&family=Noto+Serif+SC:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Words shown on the page live in i18n.js. data-t sets text, data-ph a placeholder, data-al an aria-label. -->
+<header id="top">
+  <div id="scroll" aria-hidden="true"></div>
+  <div class="in hero">
+    <div class="top">
+      <div class="name"><span class="seal" aria-hidden="true">史<br>海</span><h1 data-t="title">Chinese history archive</h1></div>
+      <button id="lang" type="button">中文</button>
+    </div>
+    <div class="desk">
+      <p data-t="intro">People, events, books, archives and objects, from the first farmers to today. Expanded from the guide compiled by Daud, 2026.</p>
+      <form id="sf" role="search">
+        <input id="q" type="search" autocomplete="off" data-ph="searchHint" data-al="search">
+        <span class="years">
+          <label><span data-t="from">From</span> <input id="y1" class="yr" inputmode="numeric" placeholder="-221" data-al="fromYear"></label>
+          <label><span data-t="to">to</span> <input id="y2" class="yr" inputmode="numeric" placeholder="1911" data-al="toYear"></label>
+          <button type="button" id="clear" data-t="clear">Clear all</button>
+        </span>
+      </form>
+    </div>
+    <div class="caption"><span id="caption"></span><button id="still" type="button" data-t="pause">Pause</button></div>
+  </div>
+</header>
+
+<section id="ages"><div class="in">
+  <svg id="hills" aria-hidden="true" preserveAspectRatio="none"></svg>
+  <div id="tl" role="group" data-al="timeline"></div>
+</div></section>
+
+<main><div class="in">
+  <div id="guide"></div>
+  <div id="reigns" role="group" data-al="reigns" hidden></div>
+  <div id="yinfo" hidden></div>
+  <div id="tabs" role="group" data-al="kinds"></div>
+  <div id="bar">
+    <select id="ty" data-al="type"></select>
+    <select id="ho" data-al="holder"></select>
+    <select id="so" data-al="sort"></select>
+    <label><input type="checkbox" id="im"><span data-t="withPictures">With pictures</span></label>
+    <label><input type="checkbox" id="mi"><span data-t="guideOnly">Original guide only</span></label>
+    <button class="act" id="csv" type="button" data-t="export" hidden>Export results</button>
+  </div>
+  <p id="msg" role="status">Loading the catalogue…</p>
+  <ul id="list"></ul>
+  <button id="more" type="button" data-t="more" hidden>Show more</button>
+
+  <section id="read" hidden>
+    <form id="ff">
+      <input id="fq" type="search" data-ph="textHint" data-al="textHint">
+      <select id="fb" data-al="where"></select>
+      <button data-t="findInTexts">Find in texts</button>
+      <button type="button" id="stop" data-t="stop" hidden>Stop</button>
+    </form>
+    <p id="fmsg" role="status"></p>
+    <ul id="hits"></ul>
+    <div id="rd">
+      <nav id="toc"><select id="bk" data-al="book"></select><ol id="ch"></ol></nav>
+      <article id="tx" lang="zh"></article>
+    </div>
+  </section>
+</div></main>
+
+<dialog id="dlg"><button id="x" type="button" data-al="close">×</button><div id="dt"></div></dialog>
+
+<footer><div class="in two">
+  <section><h2 data-t="whatIsHere">What is in here</h2><ul id="src"></ul></section>
+  <section>
+    <h2 data-t="beforeYouCite">Before you cite</h2>
+    <p id="cav"></p>
+    <p id="credit"></p>
+    <details><summary data-t="points">Points to check in the original guide</summary><ul id="chk"></ul></details>
+  </section>
+</div></footer>
+
+<!--DATA-->
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+<script src="reader.js"></script>
+<script>startArchive();</script>
+</body>
+</html>

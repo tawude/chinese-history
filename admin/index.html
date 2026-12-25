@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edit the archive 编辑资料库</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1230);--ink:light-dark(#101a3a,#e9eefc);--line:light-dark(#cfd6ea,#2b3868);--band:light-dark(#1b3f9c,#132a6e);--bad:light-dark(#b3200f,#ff8a7c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+header{background:var(--band);color:#fff;padding:18px 20px}
+h1{margin:0 0 10px;font-size:26px}
+main{padding:16px 20px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input,textarea{font:inherit;color:inherit;min-height:42px;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:6px 10px}
+header button,header select,header input{color:#101a3a;background:#fff}
+button{cursor:pointer}
+button.main{background:#c9271b;color:#fff;border-color:#c9271b}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #c9271b;outline-offset:1px}
+#message{white-space:pre-wrap;margin:12px 0}
+#message.bad{color:var(--bad)}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px 12px;border-top:1px solid var(--line);padding:14px 0}
+.row label{display:block;font-size:14px}
+.row .wide{grid-column:1/-1}
+.row input,.row select,.row textarea{width:100%}
+.row textarea{min-height:64px;resize:vertical}
+</style>
+</head>
+<body>
+<header>
+  <h1>Edit the archive 编辑资料库</h1>
+  <div class="bar">
+    <select id="table" aria-label="Table 表格"></select>
+    <input id="find" type="search" placeholder="Find in this table 查找" aria-label="Find 查找">
+    <button id="add" type="button">Add a record 新增</button>
+    <button id="save" class="main" type="button" disabled>Save 保存</button>
+    <input id="token" type="password" placeholder="Editing token 编辑口令" aria-label="Editing token 编辑口令" autocomplete="off">
+    <a href="/" target="_blank" style="color:#fff">Open the site 打开网站</a>
+  </div>
+</header>
+<main>
+  <p id="message" role="status">Loading 加载中…</p>
+  <div id="rows"></div>
+  <button id="more" type="button" hidden>Show more 更多</button>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const LONG = /^(story|why|people|note|text|finding|says|capitals)_/;
+let tables = {}, types = [], rows = [], version = "", changed = false, shown = 25;
+
+// The server prints an address that ends in #token. Take it out of the address bar at once.
+$("token").value = decodeURIComponent(location.hash.slice(1));
+history.replaceState(null, "", "/admin");
+
+function say(text, bad = false) { $("message").textContent = text; $("message").className = bad ? "bad" : ""; }
+function setChanged(value) { changed = value; $("save").disabled = !value; }
+async function ask(address, options) {
+  const response = await fetch(address, options);
+  const body = await response.json();
+  if (!response.ok) throw new Error([body.error, ...(body.problems || [])].join("\n"));
+  return body;
+}
+
+function field(row, column) {
+  const required = column.endsWith("*"), name = column.replace("*", "");
+  const label = document.createElement("label");
+  label.append(name + (required ? " (required 必填)" : ""));
+  let input;
+  if (name === "type") {
+    input = document.createElement("select");
+    for (const type of types) input.append(new Option(type, type));
+    if (!row[name]) row[name] = types[0];
+  } else input = document.createElement(LONG.test(name) ? "textarea" : "input");
+  if (LONG.test(name)) label.className = "wide";
+  input.value = row[name] || "";
+  input.addEventListener("input", () => { row[name] = input.value; setChanged(true); });
+  label.append(input);
+  return label;
+}
+
+function draw() {
+  const words = $("find").value.trim().toLowerCase();
+  const found = rows.filter(row => !words || Object.values(row).some(v => v.toLowerCase().includes(words)));
+  $("rows").replaceChildren(...found.slice(0, shown).map(row => {
+    const box = document.createElement("div");
+    box.className = "row";
+    box.append(...tables[$("table").value].columns.map(column => field(row, column)));
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Delete 删除";
+    remove.onclick = () => { rows.splice(rows.indexOf(row), 1); setChanged(true); draw(); say("Deleted here. Save to make it final. 已删除，保存后生效。"); };
+    box.append(remove);
+    return box;
+  }));
+  $("more").hidden = found.length <= shown;
+}
+
+let current = "";
+async function open(name) {
+  if (changed && name !== current) { $("table").value = current; return say("Save this table first, or reload the page to drop your changes. 请先保存，或刷新页面放弃修改。", true); }
+  const data = await ask(`/api/tables/${name}`);
+  ({ rows, version } = data);
+  current = name;
+  shown = 25;
+  setChanged(false);
+  draw();
+  say(`${rows.length} records 条记录`);
+}
+
+$("table").onchange = () => open($("table").value).catch(e => say(e.message, true));
+$("find").oninput = () => { shown = 25; draw(); };
+$("more").onclick = () => { shown += 25; draw(); };
+$("add").onclick = () => {
+  rows.unshift(Object.fromEntries(tables[current].columns.map(c => [c.replace("*", ""), ""])));
+  $("find").value = "";
+  setChanged(true);
+  draw();
+  $("rows").querySelector("input,textarea,select")?.focus();
+};
+$("save").onclick = async () => {
+  try {
+    const result = await ask(`/api/tables/${current}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", "X-Archive-Token": $("token").value },
+      body: JSON.stringify({ version, rows }),
+    });
+    version = result.version;
+    setChanged(false);
+    say(`Saved ${result.saved} records. Reload the site to see them. 已保存，刷新网站即可看到。`);
+  } catch (e) { say(e.message, true); }
+};
+addEventListener("beforeunload", event => { if (changed) event.preventDefault(); });
+
+(async () => {
+  try {
+    ({ tables, types } = await ask("/api/tables"));
+    for (const name of Object.keys(tables)) $("table").append(new Option(`${name} (${tables[name].rows})`, name));
+    $("table").value = "events";
+    await open("events");
+  } catch (e) { say(e.message, true); }
+})();
+</script>
+</body>
+</html>
