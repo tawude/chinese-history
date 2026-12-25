@@ -23,6 +23,14 @@ class BuildTest(unittest.TestCase):
         self.assertGreater(len(result["rows"]), 1000)
         self.assertTrue(all(len(r) >= 16 for r in result["rows"]))
 
+    def test_rulers_are_complete_and_linked(self):
+        data = build.load_all()
+        houses = build.build_rulers(data)
+        self.assertEqual(sum(len(h["rulers"]) for h in houses), len(data["rulers"]))
+        data["rulers"][1]["id"] = data["rulers"][0]["id"]
+        data["rulers"][2]["house"] = "nowhere"
+        self.assertEqual(len(build.check_rulers(data)), 2)
+
     def test_problems_are_reported_with_row_numbers(self):
         row = dict.fromkeys(build.columns("events"), "x") | {"start": "1700", "end": "1600", "link": "example.com"}
         problems = build.check_table("events", [row], {"qing"})
@@ -40,7 +48,7 @@ class ServerTest(unittest.TestCase):
         cls.kept = (build.CONTENT, server.BACKUPS, build.write)
         build.CONTENT, server.BACKUPS = cls.folder / "content", cls.folder / "backups"
         cls.written = []
-        build.write = lambda result: cls.written.append(result)
+        build.write = lambda result, path=None: cls.written.append(result)
         real_read, real_build = build.read_table, build.build
         cls.real = (real_read, real_build)
         build.read_table = lambda table, folder=None: real_read(table, build.CONTENT)

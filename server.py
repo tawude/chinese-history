@@ -50,7 +50,7 @@ def save_table(table, rows, expected):
         data = {t: build.read_table(t) for t in build.TABLES}
         data[table] = clean
         keys = {row["key"] for row in data["dynasties"]}
-        problems = [p for t, r in data.items() for p in build.check_table(t, r, keys)]
+        problems = [p for t, r in data.items() for p in build.check_table(t, r, keys)] + build.check_rulers(data)
         if problems:
             return 422, {"error": "Not saved. Fix these first.", "problems": problems[:50]}
         result = build.build(data)
@@ -64,6 +64,7 @@ def save_table(table, rows, expected):
         temporary.write_text(text.getvalue(), encoding="utf-8-sig", newline="")
         temporary.replace(table_path(table))
         build.write(result)
+        build.write(build.build_rulers(data), build.RULERS)
         catalogue.cache_clear()
         return 200, {"saved": len(clean), "version": version(table)}
 

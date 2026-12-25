@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Turn the spreadsheets in content/ into site/core.json.
+"""Turn the spreadsheets in content/ into site/core.json and site/rulers.json.
 
-    python3 build.py           check every table, then write site/core.json
+    python3 build.py           check every table, then write both files
     python3 build.py --check   check only
 
 Needs Python 3.9 or later and nothing else.
@@ -16,6 +16,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 OUTPUT = ROOT / "site" / "core.json"
+RULERS = ROOT / "site" / "rulers.json"
 
 # The order matters: catalogue files refer to a type by its position here.
 # Add new types at the end, and give each a Chinese name in site/i18n.js.
@@ -41,6 +42,9 @@ TABLES = {
     "checks": "where* says_en says_zh finding_en* finding_zh* source status_en status_zh",
     "terms": "english* chinese*",
     "paintings": "place* file* museum_en* museum_zh* note_en note_zh",
+    "houses": "key* dynasty* name_en* name_zh* capital_en capital_zh start end note_en note_zh",
+    "rulers": "id* house* name_en* name_zh* personal_en personal_zh title_zh start end reign born died eras_en eras_zh "
+              "tomb_en tomb_zh note_en* note_zh* dynasty wiki image image_page",
     "my_people": "name_en* name_zh born died dynasty note_en note_zh link",
     "my_objects": "title_en* title_zh date start end type* holder note_en note_zh link image",
 }
@@ -85,7 +89,10 @@ def check_table(table, rows, dynasty_keys):
             a, b = row.get(first), row.get(last)
             if a and b and re.fullmatch(r"-?\d+", a) and re.fullmatch(r"-?\d+", b) and int(a) > int(b):
                 problems.append(f"{where}: {first} {a} is later than {last} {b}")
-        for column in ("link", "image", "source"):
+        for column in ("link", "image", "source", "image_page"):
+            # A ruler's portrait may also be a file in site/, such as rulers/tang-2.jpg.
+            if table == "rulers" and column == "image" and (ROOT / "site" / row["image"]).is_file():
+                continue
             if row.get(column) and not re.match(r"https?://", row[column]):
                 problems.append(f"{where}: {column} must begin with http:// or https://")
         if row.get("type") and row["type"] not in TYPES:
@@ -101,10 +108,22 @@ def check_table(table, rows, dynasty_keys):
     return problems
 
 
+def check_rulers(data):
+    problems, houses, seen = [], {row["key"] for row in data["houses"]}, set()
+    for number, row in enumerate(data["rulers"], 2):
+        if row["house"] not in houses:
+            problems.append(f"rulers.csv row {number}: unknown house {row['house']!r}")
+        if row["id"] in seen:
+            problems.append(f"rulers.csv row {number}: id {row['id']!r} is used twice")
+        seen.add(row["id"])
+    return problems
+
+
 def load_all(folder=CONTENT):
     data = {table: read_table(table, folder) for table in TABLES}
     keys = {row["key"] for row in data["dynasties"]}
     problems = [p for table, rows in data.items() for p in check_table(table, rows, keys)]
+    problems += check_rulers(data)
     if problems:
         raise ContentError(problems)
     return data
@@ -186,6 +205,21 @@ def build(data, folder=CONTENT):
     }
 
 
+def build_rulers(data):
+    """site/rulers.json: the ruling houses, each with its rulers in order. Field names are the column names."""
+    position = {d["key"]: i for i, d in enumerate(data["dynasties"])}
+    houses = []
+    for h in data["houses"]:
+        rulers = []
+        for r in data["rulers"]:
+            if r["house"] == h["key"]:
+                kept = {k: (int(v) if k in YEAR_COLUMNS else v) for k, v in r.items() if v and k not in ("house", "dynasty")}
+                rulers.append(kept | {"dyn": position[r["dynasty"] or h["dynasty"]]})
+        house = {k: (int(v) if k in YEAR_COLUMNS else v) for k, v in h.items() if v and k != "dynasty"}
+        houses.append(house | {"dyn": position[h["dynasty"]], "rulers": rulers})
+    return houses
+
+
 def write(result, path=OUTPUT):
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -205,7 +239,8 @@ def main():
         print(f"All tables are fine: {len(result['rows'])} records.")
         return 0
     write(result)
-    print(f"Wrote {OUTPUT.relative_to(ROOT)} with {len(result['rows'])} records.")
+    write(build_rulers(data), RULERS)
+    print(f"Wrote {OUTPUT.relative_to(ROOT)} with {len(result['rows'])} records and {RULERS.relative_to(ROOT)} with {len(data['rulers'])} rulers.")
     return 0
 
 

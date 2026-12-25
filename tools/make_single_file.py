@@ -11,16 +11,18 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 
 
 def main():
-    names = ["core", "cma", "more", "met", "mia", "k", "b0"] + sorted(p.stem for p in SITE.glob("p[0-9]*.json"))
+    names = ["core", "rulers", "cma", "more", "met", "mia", "k", "b0"] + sorted(p.stem for p in SITE.glob("p[0-9]*.json"))
     read = lambda name: (SITE / name).read_text(encoding="utf-8")
     data = ",".join(f'"{n}":{read(n + ".json")}' for n in names).replace("<", "\\u003c")
     art = ",".join(f'"art/{p.name}":"data:image/webp;base64,{base64.b64encode(p.read_bytes()).decode()}"' for p in sorted((SITE / "art").glob("*.webp")))
+    faces = ",".join(f'"rulers/{p.name}":"data:image/{"png" if p.suffix == ".png" else "jpeg"};base64,{base64.b64encode(p.read_bytes()).decode()}"' for p in sorted((SITE / "rulers").glob("*.*g")))
+    art += "," + faces if faces else ""
     css = read("style.css")
     for name in ("mist", "book"):
         css = css.replace(f"art/{name}.webp", "data:image/webp;base64," + base64.b64encode((SITE / "art" / f"{name}.webp").read_bytes()).decode())
     page = read("index.html").replace("<!--DATA-->", f"<script>window.ARCHIVE_DATA={{{data}}};window.ARCHIVE_ART={{{art}}}</script>")
     page = page.replace('<link rel="stylesheet" href="style.css">', f"<style>\n{css}</style>")
-    for script in ("i18n.js", "app.js", "reader.js"):
+    for script in ("i18n.js", "app.js", "reader.js", "emperors.js"):
         page = page.replace(f'<script src="{script}"></script>', f"<script>\n{read(script)}</script>")
     target = Path(sys.argv[1] if len(sys.argv) > 1 else "chinese-history-archive.html")
     target.write_text(page, encoding="utf-8")

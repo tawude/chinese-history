@@ -27,6 +27,7 @@ The content is in `content/`, as spreadsheets in CSV format. Edit them in one of
 | `guide_entries.csv` | Entries from Daud's original guide |
 | `my_people.csv`, `my_objects.csv` | Empty. Add your own people and objects here |
 | `dynasties.csv`, `reigns.csv` | Dates. Add new dynasties only at the end: other files refer to them by position |
+| `houses.csv`, `rulers.csv` | The emperors section: ruling houses, and each ruler's names, dates, eras, tomb and portrait. `wiki` is the title of the English Wikipedia article the picture comes from |
 | `terms.csv` | Chinese for common museum titles and materials |
 | `paintings.csv` | Which painting hangs behind each period. Put your own pictures in `site/art/` |
 | `checks.csv` | Doubtful points in the original guide |
@@ -34,6 +35,8 @@ The content is in `content/`, as spreadsheets in CSV format. Edit them in one of
 Years are whole numbers, and years BCE are negative (`-221`). `type` must be one of the names in `TYPES` in `build.py`. Many `guide_entries` have no `note_zh` yet: filling it in is a good first contribution.
 
 ## Change the paintings
+
+Emperors' portraits load from Wikipedia in the reader's browser. To keep copies on the site, open Actions > Save emperor portraits > Run workflow, or run `python3 tools/fetch_portraits.py`.
 
 Each period has a wide picture, such as `site/art/tang.webp`, and a square one for the gallery, `tang-small.webp`. Replace both and correct the credit in `paintings.csv`. `home` hangs on the front page and `book` in the reading room. `mist` is the page background: change its address in `style.css` too. Use only pictures you have the right to use.
 

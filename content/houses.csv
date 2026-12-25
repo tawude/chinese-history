@@ -1,0 +1,57 @@
+﻿key,dynasty,name_en,name_zh,capital_en,capital_zh,start,end,note_en,note_zh
+legend,neo,Legendary rulers,传说帝王,,,,,"Named in later books. No evidence from their own time survives, so no dates are given.",见于后世典籍，没有同时代证据，因此不标年代。
+xia,neo,Xia,夏,Yangcheng and others,阳城等,,,Known from texts written many centuries later. Traditional start about 2070 BCE.,见于数百年乃至千年后的文献，传统认为约始于公元前2070年。
+shang,shang,Shang,商,"Bo, Yin (Anyang) and others",亳、殷（安阳）等,-1600,-1046,Oracle bones confirm most of these kings. Dates before Wu Ding are unknown; later ones follow the Xia-Shang-Zhou Chronology Project.,甲骨文证实了其中大多数商王。武丁以前年代不详，以后的年代依夏商周断代工程。
+wzhou,wzhou,Western Zhou,西周,Haojing (near Xi'an),镐京（今西安附近）,-1046,-771,"Kings, not emperors. Dates before 841 BCE follow the Xia-Shang-Zhou Chronology Project and are debated.",周王称王，不称帝。公元前841年以前的年代依夏商周断代工程，学界仍有争议。
+ezhou,ezhou,Eastern Zhou,东周,Luoyi (Luoyang),洛邑（今洛阳）,-770,-256,Kings in name while the great states held power.,王室仅存名分，实权归于列国。
+qin,qin,Qin,秦,Xianyang,咸阳,-221,-207,"The title Huangdi, emperor, begins here.",“皇帝”称号自此开始。
+whan,han,Western Han,西汉,Chang'an,长安,-202,8,Four centuries of Han rule gave the Han Chinese their name.,两汉四百年，汉族由此得名。
+xin,han,Xin and Gengshi,新与更始,Chang'an,长安,9,25,The break between the two Han dynasties.,两汉之间的更替。
+ehan,han,Eastern Han,东汉,Luoyang,洛阳,25,220,Many of its emperors came to the throne as children.,多位皇帝幼年即位。
+wei,six,"Wei, Three Kingdoms",三国·魏,Luoyang,洛阳,220,266,The strongest of the Three Kingdoms.,三国中最强的一国。
+shu,six,"Shu Han, Three Kingdoms",三国·蜀汉,Chengdu,成都,221,263,Claimed to continue the Han.,以继承汉室自居。
+wu,six,"Wu, Three Kingdoms",三国·吴,Jianye (Nanjing),建业（今南京）,229,280,"The southern kingdom, strong on the water.",雄踞江东，长于水战。
+wjin,six,Western Jin,西晋,"Luoyang, Chang'an",洛阳、长安,266,316,A brief unity broken by princes at war.,短暂统一，毁于八王之乱。
+ejin,six,Eastern Jin,东晋,Jiankang (Nanjing),建康（今南京）,317,420,"The court in the south, led by great families.",偏安江南，世家大族执政。
+zhao1,six,Han-Zhao (Sixteen Kingdoms),十六国·汉赵,"Pingyang, Chang'an",平阳、长安,304,329,Founded by the Xiongnu. It ended the Western Jin.,匈奴人所建，灭西晋。
+chenghan,six,Cheng Han (Sixteen Kingdoms),十六国·成汉,Chengdu,成都,304,347,Founded by Ba-Di refugees in Sichuan.,巴氐流民在蜀地所建。
+zhao2,six,Later Zhao and Ran Wei,十六国·后赵与冉魏,"Xiangguo, Ye",襄国、邺,319,352,Founded by the Jie. It held most of the north. Ran Wei is usually counted apart from the Sixteen.,羯人所建，据有北方大部；冉魏通常不列入十六国。
+liang1,six,Former Liang (Sixteen Kingdoms),十六国·前凉,Guzang (Wuwei),姑臧（今武威）,301,376,Han Chinese governors in the Gansu corridor who kept learning alive.,河西汉人政权，保存中原文化。
+yan1,six,Former Yan (Sixteen Kingdoms),十六国·前燕,"Longcheng, Ye",龙城、邺,337,370,Founded by the Murong Xianbei.,慕容鲜卑所建。
+qin1,six,Former Qin (Sixteen Kingdoms),十六国·前秦,Chang'an,长安,351,394,Founded by the Di. For a few years it held the whole north.,氐人所建，一度统一北方。
+qin2,six,Later Qin (Sixteen Kingdoms),十六国·后秦,Chang'an,长安,384,417,Founded by the Qiang. A centre of Buddhist translation.,羌人所建，佛经翻译的中心。
+yan2,six,"Later, Western and Southern Yan",十六国·后燕、西燕、南燕,Zhongshan; Zhangzi; Guanggu,中山、长子、广固,384,410,Three Murong states. Western Yan is usually counted apart from the Sixteen.,慕容氏三国，西燕通常不列入十六国。
+yan3,six,Northern Yan (Sixteen Kingdoms),十六国·北燕,Longcheng (Chaoyang),龙城（今朝阳）,407,436,A state in the north-east. A tomb of the Feng family there held Roman glass.,辽西政权，冯氏墓中曾出土罗马玻璃器。
+qin3,six,Western Qin (Sixteen Kingdoms),十六国·西秦,"Yuanchuan, Fuhan",苑川、枹罕,385,431,Founded by the Qifu Xianbei. An inscription of 420 at Bingling Temple dates from it.,乞伏鲜卑所建，炳灵寺存有420年题记。
+liang2,six,"Later, Southern, Northern and Western Liang",十六国·后凉、南凉、北凉、西凉,"Guzang, Ledu, Zhangye, Jiuquan",姑臧、乐都、张掖、酒泉,386,439,Four states along the Gansu corridor.,河西走廊上的四个政权。
+xia2,six,Xia (Sixteen Kingdoms),十六国·夏,Tongwan,统万城,407,431,Founded by the Xiongnu. The white walls of Tongwan still stand in Shaanxi.,匈奴人所建，统万城白色城墙至今仍存于陕北。
+nwei,six,Northern Wei,北魏,"Pingcheng, Luoyang",平城、洛阳,386,535,The Tuoba Xianbei united the north. Yungang and Longmen were begun under them.,拓跋鲜卑统一北方，云冈、龙门石窟始凿于此时。
+ewei,six,Eastern and Western Wei,东魏与西魏,Ye; Chang'an,邺；长安,534,557,"Two courts, one run by the Gao family and one by the Yuwen.",两魏分别由高氏与宇文氏掌权。
+nqi,six,Northern Qi,北齐,Ye,邺,550,577,Known for Buddhist sculpture and lively tomb murals.,以佛教造像与墓葬壁画著称。
+nzhou,six,Northern Zhou,北周,Chang'an,长安,557,581,Reunited the north and handed it on to the Sui.,再度统一北方，为隋所代。
+lsong,six,Liu Song,南朝宋,Jiankang (Nanjing),建康（今南京）,420,479,The first of the four Southern Dynasties.,南朝四代之首。
+sqi,six,Southern Qi,南朝齐,Jiankang (Nanjing),建康（今南京）,479,502,The shortest of the Southern Dynasties.,南朝中国祚最短的一代。
+liang,six,Liang and Western Liang,南朝梁与西梁,Jiankang; Jiangling,建康；江陵,502,587,"A bright age of letters, ruined by the Hou Jing revolt. Western Liang lasted on under northern protection.",文学兴盛，毁于侯景之乱；西梁依附北朝延续至587年。
+chen,six,Chen,南朝陈,Jiankang (Nanjing),建康（今南京）,557,589,The last southern court before reunification.,隋统一前的最后一个南朝。
+sui,sui,Sui,隋,"Daxing (Xi'an), Luoyang",大兴（今西安）、洛阳,581,619,Reunited China after nearly three centuries.,结束近三百年分裂。
+tang,tang,Tang,唐,Chang'an,长安,618,907,A cosmopolitan empire and the great age of poetry. Emperors are known by temple names from here on.,开放的大帝国，诗歌的黄金时代。自唐起多以庙号称呼皇帝。
+five,five,The Five Dynasties,五代,"Kaifeng, Luoyang",开封、洛阳,907,960,"Later Liang, Later Tang, Later Jin, Later Han and Later Zhou, in 53 years.",五十三年间更迭后梁、后唐、后晋、后汉、后周。
+ten1,five,Wu and Southern Tang (Ten Kingdoms),十国·吴与南唐,Yangzhou; Jinling (Nanjing),扬州；金陵（今南京）,902,975,"The richest of the southern states, famous for poetry and painting.",江南最富庶之地，诗词书画兴盛。
+ten2,five,Wuyue (Ten Kingdoms),十国·吴越,Hangzhou,杭州,907,978,"Kept the peace, built sea walls and printed Buddhist texts.",保境安民，修筑海塘，刊印佛经。
+ten3,five,Chu and Jingnan (Ten Kingdoms),十国·楚与荆南,Changsha; Jiangling,长沙；江陵,907,963,Two states of the middle Yangtze that lived by trade.,长江中游二国，以商贸立国。
+ten4,five,Min (Ten Kingdoms),十国·闽,Fuzhou,福州,909,945,"Fujian grew through sea trade, then fell apart in family wars.",福建因海上贸易而兴，后毁于内争。
+ten5,five,Southern Han (Ten Kingdoms),十国·南汉,Xingwang (Guangzhou),兴王府（今广州）,917,971,A rich court on the southern sea.,据岭南，因海贸而富。
+ten6,five,Former and Later Shu (Ten Kingdoms),十国·前蜀与后蜀,Chengdu,成都,907,965,"Sichuan at peace: a home for painters, poets and refugees.",蜀中安定，文人画家云集。
+ten7,five,Northern Han (Ten Kingdoms),十国·北汉,Taiyuan,太原,951,979,"The only one of the ten in the north, held up by the Liao.",十国中唯一的北方政权，依附辽朝。
+nsong,song,Northern Song,北宋,Kaifeng,开封,960,1127,"Printing, exams, commerce and landscape painting flourished.",印刷、科举、商业与山水画空前繁荣。
+ssong,song,Southern Song,南宋,Lin'an (Hangzhou),临安（今杭州）,1127,1279,"Half the empire, and most of its wealth.",偏安江南，经济文化依然繁盛。
+liao,ljx,Liao,辽,Shangjing and four other capitals,上京等五京,907,1125,The Khitan ruled the steppe and the northern edge of China under two systems of government.,契丹人建立，分南北面官制治理。
+wliao,ljx,Western Liao (Qara Khitai),西辽,Balasagun,虎思斡耳朵,1124,1218,Khitan refugees who built an empire in Central Asia.,契丹余部西迁中亚所建。
+wxia,ljx,Western Xia,西夏,Xingqing (Yinchuan),兴庆府（今银川）,1038,1227,"The Tangut state, with its own script. Its royal tombs stand near Yinchuan.",党项人所建，创制西夏文，王陵在今银川。
+jin,ljx,Jin,金,"Shangjing, Zhongdu (Beijing), Kaifeng",上京、中都（今北京）、开封,1115,1234,The Jurchen took the north from the Liao and the Song.,女真人所建，灭辽与北宋。
+mongol,yuan,Mongol great khans before the Yuan,大蒙古国,Karakorum,哈拉和林,1206,1259,Later honoured as emperors in the Yuan temple.,元朝追尊为皇帝。
+yuan,yuan,Yuan,元,"Dadu (Beijing), Shangdu",大都（今北京）、上都,1271,1368,The first dynasty of outsiders to hold all China.,第一个统治全中国的北方民族王朝。
+ming,ming,Ming,明,"Nanjing, Beijing",南京、北京,1368,1644,"From here each emperor usually kept one era name, so they are known by it.",自明起一帝通常只用一个年号，故多以年号相称。
+sming,ming,Southern Ming,南明,"Nanjing, Fuzhou, Zhaoqing",南京、福州、肇庆,1644,1662,Ming princes who fought on in the south.,明朝宗室在南方延续抗清。
+qing,qing,Qing,清,"Shenyang, Beijing",盛京（今沈阳）、北京,1616,1912,"The Manchu dynasty, and the last. Called Later Jin until 1636.",满洲人所建，中国最后一个王朝，1636年前称后金。
+rebels,six,Rebels and claimants,僭称帝号者,,,197,1916,People who took the title of emperor or king but are not counted in the regular line. A selection.,曾称帝或称王而不列入正统者，择要收录。

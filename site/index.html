@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chinese history archive</title>
-<meta name="claude:search" content="A searchable library of Chinese history in English and Chinese (中国历史资料库). Read a short history of each period, search people, events, books, archives and museum objects on a blue timeline drawn as ink mountains, with old landscape paintings for every period, and read or search the full text of classical books and Tang poems. Switch language at the top. Save and export records.">
+<meta name="claude:search" content="A searchable library of Chinese history in English and Chinese (中国历史资料库). Read a short history of each period, search people, events, books, archives and museum objects on a blue timeline drawn as ink mountains, with old landscape paintings for every period, and read or search the full text of classical books and Tang poems. Switch language at the top. Save and export records. A section on the emperors (历代帝王) lists every ruler from Qin Shi Huang to Puyi, and the kings before them, with portraits.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@500;700&family=Noto+Serif+SC:wght@500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -54,6 +54,18 @@
   <ul id="list"></ul>
   <button id="more" type="button" data-t="more" hidden>Show more</button>
 
+  <section id="emperors" hidden>
+    <h2 data-t="emperorsTitle">The emperors of China</h2>
+    <p id="eintro"></p>
+    <form id="ef">
+      <input id="eq" type="search" autocomplete="off" data-ph="rulerHint" data-al="rulerHint">
+      <select id="ed" data-al="period"></select>
+    </form>
+    <div id="elong"></div>
+    <p id="emsg" role="status"></p>
+    <div id="elist"></div>
+  </section>
+
   <section id="read" hidden>
     <form id="ff">
       <input id="fq" type="search" data-ph="textHint" data-al="textHint">
@@ -86,6 +98,7 @@
 <script src="i18n.js"></script>
 <script src="app.js"></script>
 <script src="reader.js"></script>
+<script src="emperors.js"></script>
 <script>startArchive();</script>
 </body>
 </html>
