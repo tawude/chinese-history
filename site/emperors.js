@@ -7,7 +7,6 @@ const rulerList = [];          // every ruler, earliest house first
 const rulerById = {};
 const rulerFilter = { q: "", dyn: "" };
 let openRulerAtStart = "";     // a ruler named in the address, shown once the data is here
-let portraitsAsked = false;
 
 const said = (item, field) => item[`${field}_${LANG}`] || "";
 /** Years between two dates. There is no year 0. */
@@ -43,35 +42,7 @@ function reignText(ruler) {
 }
 
 // ---------- Portraits
-// A picture kept in site/rulers/ comes first. Otherwise Wikipedia is asked for the main picture of each ruler's article.
-const NOT_A_PORTRAIT = /\b(map|maps|tomb|tombs|mausoleum|coin|coins|seal|flag|territory|location|stele|dynasty|kingdom|kingdoms|empire|states)\b|\.svg|陵|墓|通宝|通寶|地图|地圖|疆域/i;
-
-async function askForPortraits() {
-  if (portraitsAsked) return;
-  portraitsAsked = true;
-  const wanted = rulerList.filter(r => !r.image && r.houseOf.key !== "legend");
-  for (let i = 0; i < wanted.length; i += 50) {
-    const group = wanted.slice(i, i + 50), titleOf = r => (r.wiki || r.name_en);
-    try {
-      const query = new URLSearchParams({ action: "query", format: "json", formatversion: "2", origin: "*", redirects: "1", prop: "pageimages",
-        piprop: "thumbnail|name", pithumbsize: "330", pilimit: "50", titles: group.map(titleOf).join("|") });
-      const { query: answer } = await (await fetch(`https://en.wikipedia.org/w/api.php?${query}`)).json();
-      const moved = {}, pages = {};
-      for (const { from, to } of [...(answer.normalized || []), ...(answer.redirects || [])]) moved[from] = to;
-      for (const page of answer.pages || []) pages[page.title] = page;
-      for (const ruler of group) {
-        let name = titleOf(ruler);
-        for (let step = 0; moved[name] && step < 4; step++) name = moved[name];
-        const page = pages[name];
-        if (!page?.thumbnail || NOT_A_PORTRAIT.test(page.pageimage.replace(/_/g, " "))) continue;
-        ruler.image = page.thumbnail.source;
-        ruler.image_page = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(page.pageimage)}`;
-        const frame = document.querySelector(`[data-ruler="${ruler.id}"] .face`);
-        if (frame) frame.insertAdjacentHTML("beforeend", portraitTag(ruler));
-      }
-    } catch { return; /* No connection to Wikipedia: the paintings stay. */ }
-  }
-}
+// The "image" column of content/rulers.csv names a file in site/rulers/ or an address on Wikimedia.
 const portraitAddress = ruler => (OFFLINE && window.ARCHIVE_ART?.[ruler.image]) || ruler.image;
 const portraitTag = ruler => ruler.image ? `<img class="portrait" loading="lazy" alt="" src="${esc(portraitAddress(ruler))}">` : "";
 /** A ruler's portrait, over a name strip on the period's painting for those who have none. */
@@ -115,7 +86,6 @@ function drawEmperors() {
         `<span class="zh">${esc(isChinese() ? r.personal_zh || r.title_zh || "" : r.name_zh)}</span><span class="when">${esc(reignText(r))}</span></button></li>`).join("") + "</ul></section>";
   }).join("");
   $("emsg").innerHTML = found ? `<b>${found}</b> ${t("rulersFound", found)}` : t("noRulers");
-  askForPortraits();
 }
 
 /** Show the emperors, for one period or for all. */
@@ -159,7 +129,7 @@ function openRuler(id) {
     (ruler.image_page ? `<a class="pic" href="${esc(ruler.image_page)}" target="_blank" rel="noopener">${t("aboutPicture")}</a>` : "") + "</div>" +
     `<div class="row turn">${before ? `<button type="button" data-ruler="${before.id}">${esc(t("before", said(before, "name")))}</button>` : ""}` +
     `${after ? `<button type="button" data-ruler="${after.id}">${esc(t("after", said(after, "name")))}</button>` : ""}</div>` +
-    `<p class="o">${t("portraitNote")}</p>`;
+    `<p class="o">${ruler.image ? `${t("pictureCredit", esc(ruler.image_credit || ""))} ` : ""}${t("portraitNote")}</p>`;
   $("dt").onclick = event => {
     const { ruler: next, event: record, years } = event.target.closest("button")?.dataset || {};
     if (next) openRuler(next);
@@ -176,7 +146,6 @@ function openRuler(id) {
   if (!$("dlg").open) $("dlg").showModal();
   $("dlg").scrollTop = 0;
   if (state.kind === "emperors") writeAddress(id);
-  askForPortraits();
 }
 
 function connectEmperors() {

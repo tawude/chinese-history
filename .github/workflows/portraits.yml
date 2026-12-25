@@ -1,5 +1,5 @@
 # Run by hand: Actions > Save emperor portraits > Run workflow.
-# Copies the portraits from Wikipedia into site/rulers/, then publishes the site again.
+# Copies the portraits from Wikimedia Commons into site/rulers/, then publishes the site again.
 name: Save emperor portraits
 on:
   workflow_dispatch:

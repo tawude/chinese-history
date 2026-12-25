@@ -15,7 +15,7 @@ def main():
     read = lambda name: (SITE / name).read_text(encoding="utf-8")
     data = ",".join(f'"{n}":{read(n + ".json")}' for n in names).replace("<", "\\u003c")
     art = ",".join(f'"art/{p.name}":"data:image/webp;base64,{base64.b64encode(p.read_bytes()).decode()}"' for p in sorted((SITE / "art").glob("*.webp")))
-    faces = ",".join(f'"rulers/{p.name}":"data:image/{"png" if p.suffix == ".png" else "jpeg"};base64,{base64.b64encode(p.read_bytes()).decode()}"' for p in sorted((SITE / "rulers").glob("*.*g")))
+    faces = ",".join(f'"rulers/{p.name}":"data:image/{p.suffix[1:].replace("jpg", "jpeg")};base64,{base64.b64encode(p.read_bytes()).decode()}"' for p in sorted((SITE / "rulers").glob("*.[jpw]*")))
     art += "," + faces if faces else ""
     css = read("style.css")
     for name in ("mist", "book"):

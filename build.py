@@ -44,7 +44,7 @@ TABLES = {
     "paintings": "place* file* museum_en* museum_zh* note_en note_zh",
     "houses": "key* dynasty* name_en* name_zh* capital_en capital_zh start end note_en note_zh",
     "rulers": "id* house* name_en* name_zh* personal_en personal_zh title_zh start end reign born died eras_en eras_zh "
-              "tomb_en tomb_zh note_en* note_zh* dynasty wiki image image_page",
+              "tomb_en tomb_zh note_en* note_zh* dynasty wiki image image_page image_credit",
     "my_people": "name_en* name_zh born died dynasty note_en note_zh link",
     "my_objects": "title_en* title_zh date start end type* holder note_en note_zh link image",
 }
