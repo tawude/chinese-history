@@ -4,6 +4,8 @@
 
 const PAGES = ["about", "help", "contact"];
 const PROJECT = "https://github.com/tawude/chinese-history";
+const EMAIL = "mirdaud027@gmail.com";
+const DOUYIN = { name: "Daud 猫人", id: "62584398622" };
 
 /** Menu entries: the end of the address, and the word on the menu. */
 const MENU = [["home", "menuHome"], ["about", "menuAbout"], ["history", "menuHistory"], ["emperors", "menuEmperors"], ["read", "menuBooks"],
@@ -45,10 +47,11 @@ const PAGE_TEXT = {
     contact: () => `<h2>Contact and contribute</h2>
       <p class="lead">Found a mistake? Know a good source? This library grows with the help of its readers.</p>
       <div class="ways">
-        <section><h3>Send a message</h3><p>Report a mistake, a broken link or an idea. You need a free GitHub account, and messages are public.</p><a class="go" href="${PROJECT}/issues/new" target="_blank" rel="noopener">Write a message</a></section>
-        <section><h3>Suggest a source</h3><p>Tell us its name, its address, the period it covers and why it is useful.</p><a class="go" href="${PROJECT}/issues/new?title=New%20source%3A%20" target="_blank" rel="noopener">Suggest a source</a></section>
-        <section><h3>Help to build it</h3><p>The content is kept in simple tables and the code is open. Programmers and historians are both welcome.</p><a class="go" href="${PROJECT}" target="_blank" rel="noopener">See the project</a></section>
+        <section><h3>Email Daud</h3><p>Report a mistake or a broken link, suggest a source, or just say hello.</p><p class="address">${EMAIL}</p><a class="go" href="mailto:${EMAIL}?subject=Chinese%20history%20archive">Write an email</a></section>
+        <section><h3>Follow on Douyin</h3><p>Search for this ID in the Douyin app. The account name is ${DOUYIN.name}.</p><p class="address">${DOUYIN.id}</p><button type="button" class="share" data-copy="${DOUYIN.id}">Copy the Douyin ID</button></section>
+        <section><h3>Help to build it</h3><p>The content is kept in simple tables and the code is open. Programmers and historians are both welcome.</p><a class="go" href="${PROJECT}" target="_blank" rel="noopener">See the project on GitHub</a></section>
       </div>
+      <p>When you suggest a source, please give its name, its address, the period it covers and why it is useful.</p>
       <h3>Share it</h3>
       <p>The best help of all is to send the site to someone who would enjoy it.</p>
       <p><button type="button" class="share" data-share="1">Copy the address</button></p>`,
@@ -88,10 +91,11 @@ const PAGE_TEXT = {
     contact: () => `<h2>联系与参与</h2>
       <p class="lead">发现了错误？知道好资料？这座图书馆，靠读者一起丰富。</p>
       <div class="ways">
-        <section><h3>留言反馈</h3><p>报告错误、失效链接，或提出建议。需要免费的 GitHub 账号，留言内容公开可见。</p><a class="go" href="${PROJECT}/issues/new" target="_blank" rel="noopener">写留言</a></section>
-        <section><h3>推荐资料</h3><p>请写明名称、网址、所涉时期，以及推荐理由。</p><a class="go" href="${PROJECT}/issues/new?title=${encodeURIComponent("推荐资料：")}" target="_blank" rel="noopener">推荐资料</a></section>
-        <section><h3>一起建设</h3><p>内容存放在简单的表格里，代码公开。无论程序员还是历史爱好者，都欢迎参与。</p><a class="go" href="${PROJECT}" target="_blank" rel="noopener">查看项目</a></section>
+        <section><h3>发送邮件</h3><p>报告错误或失效链接、推荐资料，或者只是打个招呼，都欢迎来信。</p><p class="address">${EMAIL}</p><a class="go" href="mailto:${EMAIL}?subject=${encodeURIComponent("史海 · 中国历史资料库")}">写邮件</a></section>
+        <section><h3>关注抖音</h3><p>在抖音搜索下面的抖音号即可，昵称：${DOUYIN.name}。</p><p class="address">${DOUYIN.id}</p><button type="button" class="share" data-copy="${DOUYIN.id}">复制抖音号</button></section>
+        <section><h3>一起建设</h3><p>内容存放在简单的表格里，代码公开。无论程序员还是历史爱好者，都欢迎参与。</p><a class="go" href="${PROJECT}" target="_blank" rel="noopener">在 GitHub 查看项目</a></section>
       </div>
+      <p>推荐资料时，请写明名称、网址、所涉时期，以及推荐理由。</p>
       <h3>分享本站</h3>
       <p>把网站推荐给喜欢历史的朋友，就是最好的支持。</p>
       <p><button type="button" class="share" data-share="1">复制网址</button></p>`,
@@ -116,6 +120,7 @@ function drawMenu() {
   const here = menuPlace();
   $("menu").innerHTML = MENU.filter(([place]) => place !== "read" || !OFFLINE).map(([place, word]) =>
     `<a href="#${LANG}-${place}"${place === here ? ' aria-current="page"' : ""}>${t(word)}</a>`).join("");
+  $("reach").innerHTML = t("reach", `<a href="mailto:${EMAIL}">${EMAIL}</a>`, `${DOUYIN.name} (${DOUYIN.id})`);
   document.querySelector(".brand").href = `#${LANG}-home`;
   const entry = MENU.find(([place]) => place === here);
   document.title = here === "home" ? t("title") : `${t(entry[1])} | ${t("title")}`;
@@ -147,9 +152,9 @@ function connectPages() {
   });
   $("burger").onclick = () => $("burger").setAttribute("aria-expanded", String($("menu").classList.toggle("open")));
   $("page").addEventListener("click", async event => {
-    const button = event.target.closest("[data-share]");
+    const button = event.target.closest("[data-share], [data-copy]");
     if (!button) return;
-    const address = /^http/.test(location.protocol) ? location.href.split("#")[0] : "https://tawude.github.io/chinese-history/";
+    const address = button.dataset.copy || (/^http/.test(location.protocol) ? location.href.split("#")[0] : "https://tawude.github.io/chinese-history/");
     try { await navigator.clipboard.writeText(address); button.textContent = t("copied"); } catch { button.textContent = address; }
   });
 }
