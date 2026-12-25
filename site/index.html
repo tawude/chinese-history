@@ -10,12 +10,17 @@
 </head>
 <body>
 <!-- Words shown on the page live in i18n.js. data-t sets text, data-ph a placeholder, data-al an aria-label. -->
+<nav id="nav" data-al="menu"><div class="in">
+  <a class="brand" href="#en-home"><span class="seal" aria-hidden="true">史</span><span data-t="title">Chinese history archive</span></a>
+  <button id="burger" type="button" aria-expanded="false" aria-controls="menu" data-t="menu">Menu</button>
+  <div id="menu"></div>
+  <button id="lang" type="button">中文</button>
+</div></nav>
 <header id="top">
   <div id="scroll" aria-hidden="true"></div>
   <div class="in hero">
     <div class="top">
       <div class="name"><span class="seal" aria-hidden="true">史<br>海</span><h1 data-t="title">Chinese history archive</h1></div>
-      <button id="lang" type="button">中文</button>
     </div>
     <div class="desk">
       <p data-t="intro">People, events, books, archives and objects, from the first farmers to today. Expanded from the guide compiled by Daud, 2026.</p>
@@ -53,6 +58,8 @@
   <p id="msg" role="status">Loading the catalogue…</p>
   <ul id="list"></ul>
   <button id="more" type="button" data-t="more" hidden>Show more</button>
+
+  <article id="page" hidden></article>
 
   <section id="emperors" hidden>
     <h2 data-t="emperorsTitle">The emperors of China</h2>
@@ -99,6 +106,7 @@
 <script src="app.js"></script>
 <script src="reader.js"></script>
 <script src="emperors.js"></script>
+<script src="pages.js"></script>
 <script>startArchive();</script>
 </body>
 </html>

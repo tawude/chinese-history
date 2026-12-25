@@ -27,6 +27,7 @@ python3 server.py
 | `guide_entries.csv` | Daud 原指南的条目 |
 | `my_people.csv`、`my_objects.csv` | 空表，用来添加您自己的人物和文物 |
 | `dynasties.csv`、`reigns.csv` | 朝代与年号。新朝代只能加在末尾，因为其他文件按位置引用 |
+| `site/pages.js` | 不是表格：菜单，以及“网站介绍”“使用指南”“联系与参与”三页的文字 |
 | `houses.csv`、`rulers.csv` | “历代帝王”栏目：各王朝，以及每位君主的姓名、年代、年号、陵墓与画像。`wiki` 是英文维基百科条目名，`image` 是画像 |
 | `terms.csv` | 常见文物名称与材质的中文译名 |
 | `paintings.csv` | 各时期所配的画。图片放在 `site/art/` |

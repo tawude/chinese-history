@@ -27,6 +27,7 @@ The content is in `content/`, as spreadsheets in CSV format. Edit them in one of
 | `guide_entries.csv` | Entries from Daud's original guide |
 | `my_people.csv`, `my_objects.csv` | Empty. Add your own people and objects here |
 | `dynasties.csv`, `reigns.csv` | Dates. Add new dynasties only at the end: other files refer to them by position |
+| `site/pages.js` | Not a table: the menu, and the words of Introduction, How to use and Contact |
 | `houses.csv`, `rulers.csv` | The emperors section: ruling houses, and each ruler's names, dates, eras, tomb and portrait. `wiki` is the title of the English Wikipedia article, `image` the portrait |
 | `terms.csv` | Chinese for common museum titles and materials |
 | `paintings.csv` | Which painting hangs behind each period. Put your own pictures in `site/art/` |
