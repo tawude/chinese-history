@@ -40,6 +40,10 @@ python3 server.py
 
 在 `content/stories/` 新建两个文件，例如 `marco-polo.en.md` 与 `marco-polo.zh.md`。开头几行写 `title`、`intro`、`years`（起止年份，公元前用负数）、`image`，还可写 `banner`（某时期的画作）、`rulers`、`search`、`place`、`route`。空一行后写正文，段落之间空行。`## ` 为小标题，`- ` 为列表，`*文字*` 为斜体，`[文字](https://网址)` 为链接，`![说明](key)` 显示 `story_images.csv` 中的图片。
 
+### 添加书籍
+
+`python3 tools/add_books.py 文件夹` 可把整部书加入书库，格式见该文件开头。
+
 ### 图片
 
 帝王画像与故事图片默认由读者的浏览器从维基共享资源加载。若要存到本站，请打开 Actions > Save pictures > Run workflow，或运行 `python3 tools/fetch_portraits.py`。

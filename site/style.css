@@ -489,3 +489,5 @@ figcaption { font: 15px/1.45 "Alegreya Sans", "PingFang SC", "Microsoft YaHei", 
 .portrait-figure img { border: solid #d8c9a3; border-width: 12px 7px; outline: 1px solid #8d7a4d66; box-shadow: 0 8px 22px #1d1c182e }
 #stories > .mapdyn { padding-bottom: 20px }
 @media (max-width: 560px) { .portrait-figure { grid-template-columns: minmax(0, 1fr) } .portrait-figure img { max-width: 260px } }
+#cf { width: 100%; margin-top: 8px; background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; padding: 0 12px; min-height: 48px }
+#ch .small { padding: 10px 14px; margin: 0 }

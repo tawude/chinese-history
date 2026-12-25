@@ -44,6 +44,10 @@ Years are whole numbers, and years BCE are negative (`-221`). `type` must be one
 
 Make two files in `content/stories/`, such as `marco-polo.en.md` and `marco-polo.zh.md`. Each begins with lines for `title`, `intro`, `years` (first and last year, minus for BCE) and `image`, and if you like `banner` (a period's painting, which also files the story under that period; or `period` alone), `rulers`, `search`, `place` and `route`. After an empty line comes the text, with empty lines between paragraphs. `## ` starts a heading, `- ` a list, `*words*` slants, `[words](https://address)` links, and `![caption](key)` shows a picture from `story_images.csv`.
 
+### Adding a book
+
+`python3 tools/add_books.py folder` adds whole books to the reading room. The top of that file shows the format.
+
 ### Pictures
 
 Emperors' portraits and story pictures load from Wikimedia Commons in the reader's browser. To keep copies on the site, open Actions > Save pictures > Run workflow, or run `python3 tools/fetch_portraits.py`.

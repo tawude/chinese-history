@@ -70,6 +70,17 @@ function fillBookMenus() {
 }
 
 /** Show one chapter. words, if given, are marked in the text. */
+let listedBook = -1;
+/** The chapters of the open book, or those that match the box above them. Very long lists show the part around the open chapter. */
+function listChapters() {
+  const [b, c] = reading, all = chaptersOf(b).map((x, i) => [x.name, i]), word = normalise($("cf").value).trim(), MOST = 600;
+  let rows = word ? all.filter(([name]) => normalise(name).includes(word)) : all;
+  const more = rows.length - MOST;
+  if (more > 0) { const first = word ? 0 : Math.max(0, Math.min(c - MOST / 2, more)); rows = rows.slice(first, first + MOST); }
+  $("ch").innerHTML = rows.map(([name, i]) => `<li><button type="button" data-c="${i}" aria-current="${i === c}">${esc(han(name))}</button></li>`).join("") +
+    (more > 0 ? `<li class="small">${t("moreChapters", num(more))}</li>` : "") + (rows.length ? "" : `<li class="small">${t("noChapters")}</li>`);
+}
+
 async function openText(b, c, words) {
   state.kind = "read";
   reading = [b, c];
@@ -77,7 +88,9 @@ async function openText(b, c, words) {
   if (!library.length) { $("tx").textContent = t("loadingLibrary"); return; }
   const book = library[b], chapters = chaptersOf(b), chapter = chapters[c];
   $("bk").value = b;
-  $("ch").innerHTML = chapters.map((x, i) => `<li><button type="button" data-c="${i}" aria-current="${i === c}">${esc(x.name)}</button></li>`).join("");
+  if (listedBook !== b) { listedBook = b; $("cf").value = ""; }
+  $("cf").hidden = chapters.length < 12;
+  listChapters();
   const current = $("ch").querySelector("[aria-current=true]");
   if (current) $("ch").scrollTop = current.offsetTop - $("ch").offsetTop - 60;
 
@@ -151,6 +164,8 @@ async function searchTexts(words) {
 
 function connectReader() {
   $("bk").onchange = () => openText(Number($("bk").value), 0);
+  let waiting;
+  $("cf").oninput = () => { clearTimeout(waiting); waiting = setTimeout(listChapters, 150); };
   $("ch").onclick = event => {
     const button = event.target.closest("[data-c]");
     if (!button) return;
