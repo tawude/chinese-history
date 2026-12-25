@@ -1,6 +1,6 @@
-# Run by hand: Actions > Save emperor portraits > Run workflow.
-# Copies the portraits from Wikimedia Commons into site/rulers/, then publishes the site again.
-name: Save emperor portraits
+# Run by hand: Actions > Save pictures > Run workflow.
+# Copies portraits and story pictures from Wikimedia Commons into site/, then publishes the site again.
+name: Save pictures
 on:
   workflow_dispatch:
 permissions:
@@ -19,9 +19,9 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/rulers.csv site/rulers site/rulers.json site/core.json
+          git add content site
           git diff --cached --quiet && exit 0
-          git commit -m "Save emperor portraits"
+          git commit -m "Save pictures"
           git push
           gh workflow run pages.yml --ref main
         env:

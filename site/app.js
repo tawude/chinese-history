@@ -1,5 +1,6 @@
 // Catalogue: loading, searching, the timeline and the record window.
-// The full-text reader is in reader.js, the emperors are in emperors.js, the menu and the written pages in pages.js, the page's words are in i18n.js.
+// The full-text reader is in reader.js, the emperors are in emperors.js, the menu and the written pages in pages.js,
+// and the daily page, the stories and the map in today.js, stories.js and map.js. the page's words are in i18n.js.
 "use strict";
 
 const $ = id => document.getElementById(id);
@@ -175,6 +176,10 @@ async function loadEverything() {
     } catch { failedParts++; }
   };
   await load("rulers", prepareRulers);
+  await load("extras", data => { extras = data; return []; });
+  drawMenu();
+  drawOwnPage();
+  loadFile("map").then(data => { ground = data; drawMapPage(); }).catch(() => { failedParts++; });
   if (state.kind === "emperors") drawEmperors();
   if (openRulerAtStart) openRuler(openRulerAtStart);
   if (!OFFLINE) await load("lib", prepareLibrary);
@@ -188,7 +193,7 @@ async function loadEverything() {
   for (let i = 1; i < core.n.npeople; i++) await load(`p${i}`, d => d.map(personRecord("P")));
   await load("b0", d => d.map(personRecord("B")));
   loading = false;
-  drawPage();
+  drawPage(); // again, with the final numbers
   fillFilters();
   run(true);
 }
@@ -249,7 +254,7 @@ function findMatches() {
 }
 
 /** The reader, the emperors and the written pages are pages of their own, without the list of records. */
-const onOwnPage = () => state.kind === "read" || state.kind === "emperors" || PAGES.includes(state.kind);
+const onOwnPage = () => OWN_PAGES.includes(state.kind);
 
 /** Search again and redraw. keep = true leaves the number of records on show as it is. */
 function run(keep) {
@@ -299,6 +304,7 @@ function drawControls() {
   $("read").hidden = state.kind !== "read";
   $("emperors").hidden = state.kind !== "emperors";
   $("page").hidden = !PAGES.includes(state.kind);
+  for (const id of ["today", "stories", "map"]) $(id).hidden = state.kind !== id;
   drawMenu();
 
   const reigns = !inReader && state.dyn.length === 1 && core.reign[core.dyn[state.dyn[0]][0]];
@@ -311,7 +317,7 @@ function drawControls() {
   $("yinfo").hidden = !single;
   if (single) $("yinfo").innerHTML = describeYear(year);
   drawGuide(inReader);
-  hangPainting(state.kind === "read" ? "book" : state.kind === "emperors" ? "qing" : PAGES.includes(state.kind) ? "home" : state.dyn.length === 1 ? core.dyn[state.dyn[0]][0] : "home");
+  hangPainting(state.kind === "read" ? "book" : state.kind === "emperors" ? "qing" : inReader ? "home" : state.dyn.length === 1 ? core.dyn[state.dyn[0]][0] : "home");
 }
 
 function dynastyYears([, , , start, end], i) {
@@ -399,13 +405,14 @@ function drawGuide(inReader) {
   if (!show || key === guideDrawn) return;
   guideDrawn = key;
   if (d == null) {
-    const doors = [["about", "引", "menuAbout", "doorAbout"], ["history", "史", "menuHistory", "doorHistory"], ["emperors", "帝", "menuEmperors", "doorEmperors"],
-      ["read", "書", "menuBooks", "doorBooks"], ["search", "尋", "menuSearch", "doorSearch"], ["help", "導", "menuHelp", "doorHelp"]].filter(([place]) => place !== "read" || !OFFLINE);
+    const doors = [["about", "引", "menuAbout", "doorAbout"], ["stories", "話", "menuStories", "doorStories"], ["map", "圖", "menuMap", "doorMap"], ["history", "史", "menuHistory", "doorHistory"], ["emperors", "帝", "menuEmperors", "doorEmperors"],
+      ["read", "書", "menuBooks", "doorBooks"], ["search", "尋", "menuSearch", "doorSearch"], ["help", "導", "menuHelp", "doorHelp"], ["contact", "信", "menuContact", "doorContact"]].filter(([place]) => place !== "read" || !OFFLINE);
     $("guide").innerHTML = `<div class="doors">${doors.map(([place, sign, name, text]) =>
-      `<a href="#${LANG}-${place}"><span class="seal" aria-hidden="true">${sign}</span><span><b>${t(name)}</b>${t(text)}</span></a>`).join("")}</div><div class="walk" id="walk"><h2>${t("walk")}</h2><div class="nav"><button type="button" data-go="0">${t("beginning")}</button><button type="button" data-emperors="">${t("emperorsTitle")}</button>` +
+      `<a href="#${LANG}-${place}"><span class="seal" aria-hidden="true">${sign}</span><span><b>${t(name)}</b>${t(text)}</span></a>`).join("")}</div><section id="hometoday"></section><div class="walk" id="walk"><h2>${t("walk")}</h2><div class="nav"><button type="button" data-go="0">${t("beginning")}</button><button type="button" data-emperors="">${t("emperorsTitle")}</button>` +
       `${OFFLINE ? "" : `<button type="button" data-read="1">${t("openLibrary")}</button>`}</div></div><div class="gallery" tabindex="0">` +
       core.dyn.map((d, i) => `<button type="button" data-go="${i}"><img alt="" width="300" height="300" loading="lazy" src="${esc(smallArt(d[0]))}"><span class="zh">${esc(d[6])}</span>` +
         `<span class="w">${isChinese() ? "" : `${esc(d[5])}, `}${dynastyYears(d, i)}</span></button>`).join("") + "</div>";
+    drawToday();
     return;
   }
   const part = name => core.guide[core.dyn[d][0]]?.[`${name}_${LANG}`] || "";
@@ -419,6 +426,7 @@ function drawGuide(inReader) {
     `<p>${esc(part("story"))}</p><p><b>${t("whyItMatters")}</b> ${esc(part("why"))}</p><p><b>${t("capitals")}</b> ${esc(part("capitals"))}</p>` +
     `<div class="pp">${peopleHtml}</div><div class="nav">` +
     (d < core.dyn.length - 1 ? `<button type="button" data-emperors="${d}">${t("rulersOfPeriod")}</button>` : "") +
+    `<a href="#${LANG}-map-${core.dyn[d][0]}">${t("mapOfPeriod")}</a>` +
     (d > 0 ? `<button type="button" data-go="${d - 1}">${esc(t("back", shortName(d - 1)))}</button>` : "") +
     (d < core.dyn.length - 1 ? `<button type="button" data-go="${d + 1}">${esc(t("next", shortName(d + 1)))}</button>` : "") +
     `</div></div><ol aria-label="${t("events")}" tabindex="0">` +
@@ -544,17 +552,18 @@ function showState() {
 
 /** Addresses look like #dynasty-tang, #read, #emperors, #emperor-tang-2, and #zh-dynasty-tang or #zh-read for the Chinese version. */
 function writeAddress(ruler) {
-  const place = state.kind === "read" ? "read" : state.kind === "emperors" ? (ruler ? `emperor-${ruler}` : "emperors") : PAGES.includes(state.kind) ? state.kind : state.dyn.length === 1 ? `dynasty-${core.dyn[state.dyn[0]][0]}` : "home";
+  const place = state.kind === "read" ? "read" : state.kind === "emperors" ? (ruler ? `emperor-${ruler}` : "emperors") : onOwnPage() ? ownAddress() : state.dyn.length === 1 ? `dynasty-${core.dyn[state.dyn[0]][0]}` : "home";
   try { history.replaceState(null, "", `#${LANG}-${place}`); } catch { /* not allowed here */ }
 }
 function readAddress() {
   const m = location.hash.match(/^#(?:(zh|en)(?:-|$))?(.*)$/);
   if (!m) return {};
   const dynasty = core.dyn.findIndex(d => `dynasty-${d[0]}` === m[2]);
-  return { language: m[1], dynasty, read: m[2] === "read" && !OFFLINE, page: [...PAGES, "home", "history", "search", "all"].find(p => p === m[2]), emperors: /^emperors?(-|$)/.test(m[2]), ruler: m[2].match(/^emperor-(.+)/)?.[1] };
+  return { language: m[1], dynasty, read: m[2] === "read" && !OFFLINE, page: [...PAGES, "home", "history", "search", "all"].find(p => p === m[2]), emperors: /^emperors?(-|$)/.test(m[2]), place: m[2], ruler: m[2].match(/^emperor-(.+)/)?.[1] };
 }
 function followAddress() {
-  const { dynasty, read, emperors, ruler, page } = readAddress();
+  const { dynasty, read, emperors, ruler, page, place } = readAddress();
+  if (place && openOwnPlace(place)) return;
   if (PAGES.includes(page)) state.kind = page;
   else if (page) Object.assign(state, emptyState());
   else if (read) state.kind = "read";
@@ -590,7 +599,7 @@ function connectControls() {
     run(true);
     if (state.kind === "read") openText(...reading);
     if (state.kind === "emperors") drawEmperors();
-    drawPage();
+    drawOwnPage();
   };
   $("sf").onsubmit = event => { event.preventDefault(); clearTimeout(timer); run(); $("tabs").scrollIntoView(); };
   $("q").oninput = () => { state.q = $("q").value; if (onOwnPage()) state.kind = "all"; later(); };
@@ -660,7 +669,7 @@ function connectControls() {
     if ($("dlg").open) $("dlg").close();
     showState();
     if (state.kind === "read") openText(...reading); else run();
-    drawPage();
+    drawOwnPage();
     scrollTo(0, 0);
     if (readAddress().page === "history") $("walk")?.scrollIntoView();
     if (state.kind === "emperors") { drawEmperors(); if (openRulerAtStart) openRuler(openRulerAtStart); }
@@ -695,6 +704,9 @@ async function startArchive() {
   connectReader();
   connectEmperors();
   connectPages();
+  connectToday();
+  connectStories();
+  connectMap();
   const hot = window.claude?.hot;
   hot?.snapshot(() => ({ state }));
   const begin = async kept => {
@@ -706,7 +718,7 @@ async function startArchive() {
       if (kept?.state) Object.assign(state, kept.state); else followAddress();
       fillFilters();
       run();
-      drawPage();
+      drawOwnPage();
       if (readAddress().page === "history") $("walk")?.scrollIntoView();
       $("tl").querySelector("[aria-pressed=true]")?.scrollIntoView({ block: "nearest", inline: "center" });
     } catch (error) {

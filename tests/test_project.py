@@ -31,6 +31,15 @@ class BuildTest(unittest.TestCase):
         data["rulers"][2]["house"] = "nowhere"
         self.assertEqual(len(build.check_rulers(data)), 2)
 
+    def test_extras(self):
+        extras = build.build_extras(build.load_all())
+        self.assertGreater(len(extras["daily"]), 200)
+        self.assertGreaterEqual(len(extras["stories"]), 5)
+        for both in extras["stories"].values():
+            self.assertEqual([b[0] for b in both["en"]["blocks"]].count("image"), [b[0] for b in both["zh"]["blocks"]].count("image"))
+        row = dict.fromkeys(build.columns("daily"), "x") | {"month": "2", "day": "31", "year": "1900", "link": ""}
+        self.assertTrue(build.check_table("daily", [row], set()))
+
     def test_problems_are_reported_with_row_numbers(self):
         row = dict.fromkeys(build.columns("events"), "x") | {"start": "1700", "end": "1600", "link": "example.com"}
         problems = build.check_table("events", [row], {"qing"})

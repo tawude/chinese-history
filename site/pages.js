@@ -8,8 +8,10 @@ const EMAIL = "mirdaud027@gmail.com";
 const DOUYIN = { name: "Daud 猫人", id: "62584398622" };
 
 /** Menu entries: the end of the address, and the word on the menu. */
-const MENU = [["home", "menuHome"], ["about", "menuAbout"], ["history", "menuHistory"], ["emperors", "menuEmperors"], ["read", "menuBooks"],
-  ["search", "menuSearch"], ["help", "menuHelp"], ["contact", "menuContact"]];
+const MENU = [["home", "menuHome"], ["about", "menuAbout"], ["today", "menuToday"], ["stories", "menuStories"], ["map", "menuMap"], ["emperors", "menuEmperors"], ["read", "menuBooks"]];
+const MORE = [["history", "menuHistory"], ["search", "menuSearch"], ["help", "menuHelp"], ["contact", "menuContact"]];
+/** Pages that show their own content in place of the list of records. */
+const OWN_PAGES = ["read", "emperors", "today", "stories", "map", ...PAGES];
 
 const PAGE_TEXT = {
   en: {
@@ -25,6 +27,8 @@ const PAGE_TEXT = {
         <div><dt>${n.books}</dt><dd>classical books in full, in Chinese</dd></div>
         <div><dt>${n.objects}</dt><dd>objects in American museums</dd></div>
         <div><dt>17</dt><dd>periods, each with a short history</dd></div>
+        <div><dt>${n.stories}</dt><dd><a href="#en-stories">illustrated stories</a></dd></div>
+        <div><dt>${n.places}</dt><dd>places and routes on <a href="#en-map">the map</a></dd></div>
       </dl>
       <h3>How far to trust it</h3>
       <p>This is a place to begin, not the last word. The short histories and notes are summaries written for this site. Dates for early periods are debated, and many portraits of rulers were imagined centuries later. Before you quote anything, follow the link to the source or check a printed edition.</p>
@@ -69,6 +73,8 @@ const PAGE_TEXT = {
         <div><dt>${n.books}</dt><dd>部典籍全文</dd></div>
         <div><dt>${n.objects}</dt><dd>件美国博物馆藏文物</dd></div>
         <div><dt>17</dt><dd>个时期，各有简史</dd></div>
+        <div><dt>${n.stories}</dt><dd>篇<a href="#zh-stories">图文故事</a></dd></div>
+        <div><dt>${n.places}</dt><dd>处地点与路线，见<a href="#zh-map">历史地图</a></dd></div>
       </dl>
       <h3>可信程度</h3>
       <p>本站是入门的起点，而非定论。简史与说明是为本站撰写的概述；早期年代多有争议，许多帝王画像为后世所绘的想象图。引用之前，请点开来源，或核对纸本。</p>
@@ -110,6 +116,7 @@ function drawPage() {
   $("page").innerHTML = PAGE_TEXT[LANG][state.kind]({
     records: figure(() => rows.length, "180,000+"), people: figure(() => count(PERSON), "130,000+"), objects: figure(() => count(OBJECT), "36,000+"),
     rulers: num(rulerList.length || 489), books: num(core.n.books),
+    stories: extras ? storyKeys().length : 5, places: extras ? extras.places.length + extras.routes.length : 98,
   });
 }
 
@@ -118,23 +125,45 @@ const menuPlace = () => onOwnPage() ? state.kind : state.dyn.length === 1 ? "his
 
 function drawMenu() {
   const here = menuPlace();
-  $("menu").innerHTML = MENU.filter(([place]) => place !== "read" || !OFFLINE).map(([place, word]) =>
+  const entries = list => list.filter(([place]) => place !== "read" || !OFFLINE).map(([place, word]) =>
     `<a href="#${LANG}-${place}"${place === here ? ' aria-current="page"' : ""}>${t(word)}</a>`).join("");
+  $("menu").innerHTML = `${entries(MENU)}<div class="more"><button type="button" id="morebutton" aria-expanded="false" aria-controls="moremenu"${MORE.some(([place]) => place === here) ? ' class="here"' : ""}>${t("menuMore")}</button><div id="moremenu">${entries(MORE)}</div></div>`;
   $("reach").innerHTML = t("reach", `<a href="mailto:${EMAIL}">${EMAIL}</a>`, `${DOUYIN.name} (${DOUYIN.id})`);
   document.querySelector(".brand").href = `#${LANG}-home`;
-  const entry = MENU.find(([place]) => place === here);
-  document.title = here === "home" ? t("title") : `${t(entry[1])} | ${t("title")}`;
+  const entry = [...MENU, ...MORE].find(([place]) => place === here);
+  const story = here === "stories" && extras?.stories[storyOpen];
+  document.title = story ? `${story[LANG].title} | ${t("title")}` : here === "home" ? t("title") : `${t(entry[1])} | ${t("title")}`;
 }
 
 /** Open a place named on the menu. */
 function goTo(place) {
   if ($("dlg").open) $("dlg").close();
-  if (place === "emperors") openEmperors();
+  if (openOwnPlace(place)) { run(); drawOwnPage(); }
+  else if (place === "emperors") openEmperors();
   else if (place === "read") { openText(...reading); }
   else if (PAGES.includes(place)) { state.kind = place; run(); drawPage(); }
   else { Object.assign(state, emptyState()); showState(); run(); }
   if (place === "history") $("walk").scrollIntoView(); else scrollTo(0, 0);
   if (place === "search") $("q").focus({ preventScroll: true });
+}
+
+/** Set the state for today, stories and map addresses. Returns false for any other place. */
+function openOwnPlace(place) {
+  const [, name, detail] = place.match(/^(today|stories|story|map)(?:-(.+))?$/) || [];
+  if (!name) return false;
+  if (name === "today") { const [m, d] = (detail || "").split("-").map(Number); dayShown = m >= 1 && m <= 12 && d >= 1 && d <= DAYS[m - 1] ? [m, d] : null; }
+  if (name === "map" && detail) { const i = detail === "all" ? "" : core.dyn.findIndex(d => d[0] === detail); if (i !== -1) mapState.dyn = i; }
+  if (name === "stories" || name === "story") storyOpen = name === "story" ? detail || "" : "";
+  state.kind = name === "story" ? "stories" : name;
+  return true;
+}
+const ownAddress = () => state.kind === "today" ? `today${dayShown ? `-${dayShown.join("-")}` : ""}` : state.kind === "stories" ? (storyOpen ? `story-${storyOpen}` : "stories")
+  : state.kind === "map" ? `map-${mapState.dyn === "" ? "all" : core.dyn[mapState.dyn][0]}` : state.kind;
+function drawOwnPage() {
+  drawPage();
+  drawToday();
+  drawStories();
+  drawMapPage();
 }
 
 function connectPages() {
@@ -146,10 +175,18 @@ function connectPages() {
     event.preventDefault();
     try { history.pushState(null, "", anchor.getAttribute("href")); } catch { /* not allowed here */ }
     goTo(place);
+    if (anchor.dataset.place != null && extras) openMapAt(anchor.dataset.place, anchor.dataset.routes);
     if (anchor.dataset.try) { state.q = anchor.dataset.try; showState(); run(); $("tabs").scrollIntoView(); }
     $("menu").classList.remove("open");
+    document.querySelector(".more")?.classList.remove("open");
     $("burger").setAttribute("aria-expanded", "false");
   });
+  document.addEventListener("click", event => {
+    const more = document.querySelector(".more"), open = Boolean(event.target.closest?.("#morebutton")) && !more.classList.contains("open");
+    more?.classList.toggle("open", open);
+    $("morebutton")?.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("keydown", event => { if (event.key === "Escape") document.querySelector(".more")?.classList.remove("open"); });
   $("burger").onclick = () => $("burger").setAttribute("aria-expanded", String($("menu").classList.toggle("open")));
   $("page").addEventListener("click", async event => {
     const button = event.target.closest("[data-share], [data-copy]");

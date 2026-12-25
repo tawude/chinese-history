@@ -1,0 +1,90 @@
+﻿name_en,name_zh,latitude,longitude,kind,start,end,note_en,note_zh,dynasties
+Erlitou,二里头,34.69,112.69,capital,-1750,-1530,"A palace city of the early Bronze Age, which many scholars link with the Xia.",早期青铜时代的宫城，许多学者将其与夏联系起来。,neo
+Liangzhu,良渚,30.40,119.99,site,-3300,-2300,A walled water city known for its jades.,以玉器闻名的水利古城。,neo
+Banpo,半坡,34.27,109.05,site,-4800,-4300,A Yangshao farming village with painted pottery.,仰韶文化村落，出土彩陶。,neo
+Zhoukoudian,周口店,39.69,115.92,site,,,The caves of Peking Man.,北京人遗址。,neo
+Zhengzhou,郑州商城,34.75,113.68,capital,-1500,-1300,A great walled city of the early Shang.,商代前期的大型城址。,shang
+Yin (Anyang),殷（安阳）,36.12,114.32,capital,-1250,-1046,"The last Shang capital, where the oracle bones were found.",商朝末期都城，甲骨文出土地。,shang
+Sanxingdui,三星堆,30.99,104.20,site,-1700,-1100,Bronze masks and trees from a separate culture in Sichuan.,古蜀文明遗址，出土青铜面具与神树。,shang
+Muye,牧野,35.31,113.92,battle,-1046,-1046,Zhou defeated Shang here.,周武王灭商之战。,shang;wzhou
+Haojing,镐京,34.22,108.75,capital,-1046,-771,The Western Zhou capital.,西周都城。,wzhou
+Luoyi (Luoyang),洛邑（洛阳）,34.67,112.45,capital,-770,-256,The Eastern Zhou capital.,东周都城。,ezhou
+Qufu,曲阜,35.60,116.99,site,-551,-479,"Home of Confucius, in the state of Lu.",孔子故里，鲁国都城。,ezhou
+Linzi,临淄,36.83,118.31,city,-859,-221,"Capital of Qi, among the largest cities of its age.",齐国都城，当时最大的城市之一。,ezhou
+Ying (Jingzhou),郢（荆州）,30.43,112.18,city,-689,-278,Capital of the southern state of Chu.,楚国都城。,ezhou
+Handan,邯郸,36.60,114.49,city,-386,-228,Capital of Zhao.,赵国都城。,ezhou
+Changping,长平,35.80,112.92,battle,-260,-260,Qin destroyed the army of Zhao.,秦军大败赵军。,ezhou
+Dujiangyan,都江堰,31.00,103.61,site,-256,,A river scheme that still waters the Chengdu plain.,至今仍在灌溉成都平原的水利工程。,ezhou;qin
+Xianyang,咸阳,34.40,108.72,capital,-350,-206,"The Qin capital, burned in 206 BCE.",秦朝都城，公元前206年被焚。,qin
+Terracotta Army,兵马俑,34.38,109.28,site,-210,,Clay soldiers beside the First Emperor's tomb.,秦始皇陵陪葬坑。,qin
+Lingqu Canal,灵渠,25.60,110.68,site,-214,,A canal joining the Yangtze and Pearl river systems.,沟通长江与珠江水系的运河。,qin
+Chang'an,长安,34.27,108.90,capital,-202,907,"Capital of the Western Han, Sui and Tang. At its Tang height perhaps a million people lived here.",西汉、隋、唐都城，盛唐时人口或达百万。,han;sui;tang
+Luoyang,洛阳,34.72,112.63,capital,25,937,"Capital of the Eastern Han, Wei, Western Jin and Northern Wei, and the Tang eastern capital.",东汉、曹魏、西晋、北魏都城，唐代东都。,han;six;sui;tang;five
+Mawangdui (Changsha),马王堆（长沙）,28.21,113.02,site,-168,-168,"A Han tomb with silk books, maps and a well-kept body.",汉墓，出土帛书、地图与保存完好的女尸。,han
+Baideng (Datong),白登（大同）,40.10,113.35,battle,-200,-200,The Xiongnu surrounded Liu Bang for seven days.,匈奴围困刘邦七日。,han
+Jade Gate,玉门关,40.35,93.86,site,-111,,The Han frontier gate to the west.,汉代西部边关。,han;tang
+Dunhuang,敦煌,40.04,94.80,site,366,1368,"Painted caves at Mogao, and the Library Cave.",莫高窟与藏经洞所在。,han;six;sui;tang;ljx;yuan
+Ye,邺,36.27,114.40,capital,204,577,Cao Cao's base and later the capital of several northern states.,曹操根据地，后为北方多国都城。,six
+Red Cliff,赤壁,29.87,113.62,battle,208,208,Sun Quan and Liu Bei burned Cao Cao's fleet. The exact spot is debated.,孙刘联军火攻曹操水军，确切地点有争议。,han;six
+Chengdu,成都,30.66,104.06,capital,221,965,"Capital of Shu Han, and of Former and Later Shu.",蜀汉及前蜀、后蜀都城。,six;five
+Jiankang (Nanjing),建康（南京）,32.06,118.80,capital,229,589,"Capital of Wu, Eastern Jin and the Southern Dynasties.",东吴、东晋与南朝都城。,six
+Fei River,淝水,32.60,116.80,battle,383,383,Eastern Jin turned back Former Qin.,东晋击退前秦大军。,six
+Pingcheng (Datong),平城（大同）,40.09,113.30,capital,398,494,Northern Wei capital. The Yungang caves are nearby.,北魏都城，附近有云冈石窟。,six
+Longmen,龙门石窟,34.56,112.47,site,493,900,Buddhist caves cut from the Northern Wei to the Tang.,北魏至唐开凿的佛教石窟。,six;tang
+Tongwan,统万城,38.00,108.85,capital,413,427,The white city of the Xiongnu state of Xia.,匈奴夏国都城，俗称“白城子”。,six
+Yangzhou,扬州,32.39,119.42,city,605,1911,A rich port where the Grand Canal meets the Yangtze.,运河与长江交汇处的繁华都会。,sui;tang;five;qing
+Zhaozhou Bridge,赵州桥,37.72,114.76,site,605,,"A stone arch bridge about 1,400 years old.",约一千四百年历史的石拱桥。,sui
+Talas,怛罗斯,42.52,72.23,battle,751,751,Arab and Tang armies met here.,唐军与阿拉伯军队交战之地。,tang
+Fanyang (Beijing),范阳（北京）,39.90,116.35,city,755,763,An Lushan's base.,安禄山起兵之地。,tang
+Suiyang,睢阳,34.38,115.60,battle,757,757,A ten-month siege that saved the south.,坚守十月，屏障江淮。,tang
+Turfan,吐鲁番,42.95,89.19,city,640,1300,Oasis city whose tombs kept thousands of documents.,绿洲城市，墓葬中保存了大量文书。,tang;yuan
+Lhasa,拉萨,29.65,91.12,city,633,,Seat of the Tibetan kings. The treaty pillar of 823 stands here.,吐蕃都城，唐蕃会盟碑立于此。,tang;yuan;ming;qing
+Famen Temple,法门寺,34.44,107.90,site,600,900,The Tang court venerated a finger bone of the Buddha here.,唐皇室迎奉佛骨之寺。,tang
+Guangzhou,广州,23.13,113.26,city,700,1911,"The great southern port, and from 1757 the main door for Western trade.",南方大港，1757年起为西方贸易主要口岸。,tang;five;song;ming;qing
+Hangzhou,杭州,30.25,120.17,capital,907,1279,"Capital of Wuyue and, as Lin'an, of the Southern Song.",吴越都城，南宋称临安，为行在。,five;song
+Jinling (Nanjing),金陵（南京）,32.04,118.78,capital,937,975,"Capital of Southern Tang, city of the poet Li Yu.",南唐都城，李后主所居。,five
+Fuzhou,福州,26.08,119.30,capital,909,945,Capital of Min.,闽国都城。,five
+Kaifeng,开封,34.80,114.31,capital,907,1127,Capital of four of the Five Dynasties and of the Northern Song.,五代多朝与北宋都城。,five;song;ljx
+Quanzhou,泉州,24.90,118.60,city,1087,1400,"Marco Polo's Zaiton, a port of many faiths.",马可·波罗笔下的“刺桐”，多种宗教并存的大港。,song;yuan
+Jingdezhen,景德镇,29.27,117.18,city,1004,,The porcelain capital.,瓷都。,song;yuan;ming;qing
+Chanyuan,澶渊,35.76,115.03,battle,1005,1005,Song and Liao made a peace that lasted over a century.,宋辽议和，和平逾百年。,song;ljx
+Caishi,采石,31.65,118.46,battle,1161,1161,Song ships stopped the Jin at the Yangtze.,宋军水师阻金兵于长江。,song;ljx
+Xiangyang,襄阳,32.01,112.14,battle,1268,1273,A long siege opened the south to the Mongols.,蒙军久围襄阳，打开南下通道。,song;yuan
+Diaoyu Fortress,钓鱼城,30.00,106.30,battle,1259,1259,Möngke Khan died while attacking it.,蒙哥汗殒命城下。,song;yuan
+Yamen,崖山,22.20,113.08,battle,1279,1279,The last stand of the Song.,宋朝最后一战。,song;yuan
+Shangjing (Liao),辽上京,43.96,119.39,capital,918,1120,First capital of the Khitan Liao.,契丹辽朝首都。,ljx
+Yingxian pagoda,应县木塔,39.56,113.18,site,1056,,A wooden tower over 60 metres high.,高六十余米的辽代木塔。,ljx
+Xingqing (Yinchuan),兴庆（银川）,38.47,106.27,capital,1038,1227,Capital of Western Xia.,西夏都城。,ljx
+Khara-Khoto,黑水城,41.76,101.15,site,1032,1372,A desert city that kept the Tangut books.,沙漠古城，出土大量西夏文献。,ljx;yuan
+Huining (Harbin),金上京（哈尔滨阿城）,45.49,126.98,capital,1115,1153,First capital of the Jurchen Jin.,女真金朝早期都城。,ljx
+Balasagun,虎思斡耳朵,42.75,75.25,capital,1134,1218,Capital of Western Liao.,西辽都城。,ljx
+Karakorum,哈拉和林,47.20,102.83,capital,1235,1260,Capital of the Mongol empire.,大蒙古国都城。,yuan
+Shangdu,上都,42.36,116.18,capital,1256,1368,"Kublai's summer capital, the Xanadu of legend.",元朝夏都。,yuan
+Dadu (Beijing),大都（北京）,39.94,116.39,capital,1272,1368,The Yuan capital.,元朝首都。,yuan
+Nanjing,南京,32.06,118.80,capital,1368,1421,"First capital of the Ming, ringed by a great wall.",明初都城，城墙至今犹存。,ming
+Beijing,北京,39.91,116.40,capital,1421,1912,"Capital of the Ming and Qing, home of the Forbidden City.",明清都城，紫禁城所在。,ming;qing
+Tumu,土木堡,40.38,115.60,battle,1449,1449,The Oirats captured a Ming emperor.,明英宗被瓦剌俘虏。,ming
+Shanhai Pass,山海关,40.01,119.75,battle,1644,1644,"Where the Great Wall meets the sea, and where the Qing came in.",长城与海相接处，清军由此入关。,ming;qing
+Jiayuguan,嘉峪关,39.80,98.21,site,1372,,The western end of the Ming wall.,明长城西端。,ming
+Macau,澳门,22.19,113.54,city,1557,1999,Portuguese settlement and first door for the Jesuits.,葡萄牙人居留地，传教士入华门户。,ming;qing
+Fort Zeelandia (Tainan),热兰遮城（台南）,23.00,120.16,battle,1661,1662,Zheng Chenggong drove out the Dutch.,郑成功驱逐荷兰人。,ming;qing
+Shengjing (Shenyang),盛京（沈阳）,41.80,123.45,capital,1625,1644,Manchu capital before Beijing.,清入关前都城。,qing
+Chengde,承德,40.99,117.94,site,1703,1911,The Qing summer residence.,清代避暑山庄。,qing
+Nerchinsk,尼布楚,51.98,116.58,site,1689,1689,First treaty between China and Russia.,中俄首个条约签订地。,qing
+Humen,虎门,22.80,113.61,battle,1839,1841,Lin Zexu destroyed opium here.,林则徐销烟之地。,qing
+Dinghai,定海,30.02,122.10,battle,1840,1841,Taken twice by the British.,鸦片战争中两度失陷。,qing
+Tianjin,天津,39.13,117.20,city,1860,1949,Treaty port with nine foreign concessions.,通商口岸，曾有九国租界。,qing;roc
+Port Arthur (Lüshun),旅顺,38.81,121.25,battle,1894,1905,Fought over in two wars.,两场战争的争夺之地。,qing
+Wuchang,武昌,30.54,114.30,battle,1911,1911,Where the 1911 Revolution began.,辛亥革命首义之地。,qing;roc
+Nanjing (Republic),南京（民国）,32.06,118.79,capital,1927,1949,Capital of the Nationalist government.,国民政府首都。,roc
+Shanghai,上海,31.23,121.48,city,1843,,The treaty port that became the largest city in China.,由通商口岸成长为中国最大城市。,qing;roc;prc
+Marco Polo Bridge,卢沟桥,39.85,116.21,battle,1937,1937,The full war with Japan began here.,全面抗战爆发地。,roc
+Taierzhuang,台儿庄,34.56,117.73,battle,1938,1938,A Chinese victory in the spring of 1938.,1938年春中国军队的胜仗。,roc
+Chongqing,重庆,29.56,106.55,capital,1937,1946,Wartime capital.,战时首都。,roc
+Yan'an,延安,36.60,109.49,site,1937,1947,Communist base after the Long March.,长征后中共中央所在地。,roc
+Kunming,昆明,25.04,102.71,site,1938,1946,Home of the wartime Southwest Associated University.,西南联合大学所在地。,roc
+Beijing (today),北京（今）,39.90,116.41,capital,1949,,Capital of the People's Republic.,中华人民共和国首都。,prc
+Tangshan,唐山,39.63,118.18,site,1976,1976,Destroyed by an earthquake and rebuilt.,1976年大地震后重建。,prc
+Shenzhen,深圳,22.54,114.06,city,1980,,First special economic zone.,首批经济特区。,prc
+Three Gorges Dam,三峡大坝,30.82,111.00,site,1994,,The largest power station in the world by capacity.,装机容量世界最大的水电站。,prc
+Jiuquan launch centre,酒泉卫星发射中心,40.96,100.29,site,1958,,China's first satellite and first astronaut left from here.,中国首颗卫星与首位航天员由此升空。,prc

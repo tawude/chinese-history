@@ -13,6 +13,8 @@ Keep these credits when you share or change the project. 分享或修改本项�
 | `site/lib.json`, `site/t/` | NiuTrans Classical-Modern (MIT, copyright 2022 NiuTrans Open Source) and chinese-poetry (MIT, copyright 2016 JackeyGao). Selected and repacked | MIT |
 | `site/art/` | Details of Chinese paintings: National Museum of Asian Art, Smithsonian, and the Metropolitan Museum of Art (both CC0 open access). Taken from the Traditional Chinese Landscape Painting Dataset by Alice Xue, 2020, https://github.com/alicex2020/Chinese-Landscape-Painting-Dataset, and rejoined and trimmed here | Open access images. The dataset states no licence of its own |
 | Portraits of rulers (shown from Wikimedia Commons, or kept in `site/rulers/`) | Wikimedia Commons. Each picture's page gives its source and licence: see `image_page` and `image_credit` in `content/rulers.csv` | Mostly public domain; see each page |
+| Pictures in the stories (`site/stories/`) | Wikimedia Commons. See `image_page` and `image_credit` in `content/story_images.csv` | CC0, public domain, CC BY-SA |
+| `site/map.json` | Natural Earth, https://www.naturalearthdata.com/, 1:50m land, rivers and lakes. Clipped and simplified | Public domain |
 | `site/met.json`, `cma.json`, `mia.json`, `more.json` | Open data of the Metropolitan, Cleveland, Minneapolis, Cooper Hewitt and Walters museums and the National Gallery of Art, Washington. Selected and shortened | CC0 |
 
 Some parts may not be used commercially, so the collection as a whole may not be either. 部分数据禁止商业使用，因此整个资料库也不得用于商业用途。

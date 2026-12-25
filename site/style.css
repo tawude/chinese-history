@@ -350,3 +350,138 @@ html { scroll-padding-top: 74px }
 }
 #page .address { font: 700 21px/1.3 var(--serif); overflow-wrap: anywhere; user-select: all }
 #page .ways + p { margin-top: 24px }
+
+/* More menu */
+.more { position: relative; display: flex }
+#nav #morebutton { border: 0; border-radius: 0; min-height: 58px; padding: 0 11px }
+#nav #morebutton::after { content: ""; display: inline-block; border: 5px solid transparent; border-top-color: currentColor; margin: 0 0 -3px 7px }
+#nav #morebutton.here { font-weight: 700; border-bottom: 3px solid #ff8a73 }
+#moremenu { display: none; position: absolute; right: 0; top: 100%; min-width: 190px; background: #173f52; box-shadow: 0 12px 30px #1d1c1860; padding: 6px 0 }
+.more.open #moremenu { display: block }
+#menu #moremenu a { min-height: 48px; padding: 0 18px; border: 0 }
+@media (max-width: 1130px) {
+  .more { display: block }
+  #nav #morebutton { display: none }
+  #moremenu { display: block; position: static; box-shadow: none; padding: 0 }
+  #menu #moremenu a { padding: 0 4px; border-bottom: 1px solid #ffffff26 }
+}
+
+/* On this day */
+#hometoday, #today { background: var(--sheet); border-radius: 4px; box-shadow: 0 10px 40px #1d1c181f; margin-top: 28px; padding: clamp(18px, 3vw, 36px) }
+.dayhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 24px; border-bottom: 3px solid var(--seal); padding-bottom: 14px }
+.dayhead h2 { font-size: 42px; line-height: 1.05; margin: 0 }
+.kicker { color: var(--seal); font-weight: 700; margin: 0 0 4px }
+.nav a { display: inline-flex; align-items: center; background: var(--deep); color: #fff; border-radius: 4px; padding: 0 18px; min-height: 48px; text-decoration: none }
+.nav a:hover { background: var(--seal); color: #fff8ee }
+.day { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); gap: 34px; padding-top: 20px }
+.day h3, #stories > h3, .tale-page > h3, #maplist h3 { font: 700 22px/1.2 var(--serif); margin: 0 0 12px }
+.dayevents { list-style: none; margin: 0 0 16px; padding: 0 }
+.dayevents li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line) }
+.dayevents b { color: var(--seal) }
+.copypost, .tale-page .nav button { background: none; border: 1px solid var(--line); border-radius: 4px; color: var(--blue); padding: 0 16px; min-height: 48px }
+.daypoem { text-align: center }
+.verse { display: inline-block; writing-mode: vertical-rl; font: 500 23px/1.75 var(--han); letter-spacing: .12em; text-align: left; margin: 2px 0 12px; min-height: 200px }
+.verse span { display: block }
+.daypoem p { margin: 0 auto 8px; max-width: 34ch; color: var(--soft) }
+.daypoem .by { color: var(--ink) }
+.dayruler button { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 16px; background: none; border: 0; padding: 0; text-align: left; align-items: start; width: 100% }
+.dayruler b { display: block; font: 700 21px/1.2 var(--serif) }
+.dayruler button:hover b { color: var(--seal) }
+.dayruler .when { display: block; margin: 2px 0 6px }
+.dayruler .strip { font-size: 18px }
+.small { color: var(--soft); font-size: 15px; max-width: 80ch; margin: 22px 0 0 }
+textarea { width: 100%; margin-top: 10px; font: inherit }
+
+/* Stories */
+#stories, #map { padding-top: 26px }
+#stories > h2, #map > h2 { font-size: 44px; line-height: 1.05; margin: 0 0 8px }
+#stories .lead, #map .lead { font: 500 21px/1.45 var(--serif); max-width: 56ch; margin: 0 0 22px }
+.storylist { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 22px }
+.storylist .storycard:first-child { grid-column: 1 / -1 }
+.storycard { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); background: var(--sheet); color: var(--ink); text-decoration: none; border-radius: 4px; overflow: hidden; box-shadow: 0 4px 18px #1d1c181f; transition: box-shadow .2s }
+.storycard:hover { box-shadow: 0 12px 36px #1d1c1838 }
+.storycard .pic { position: relative; min-height: 230px; overflow: hidden; background: #cfc4a6 }
+.storycard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform .6s }
+.storycard:hover img { transform: scale(1.04) }
+.storycard .words { padding: 22px 24px }
+.storycard b { display: block; font: 700 25px/1.18 var(--serif); margin-bottom: 8px }
+.storycard .when { display: block; margin: 0 0 6px }
+.storylist .storycard:first-child .pic { min-height: 330px }
+.storylist .storycard:first-child b { font-size: 36px }
+.tale-page { background: var(--sheet); border-radius: 4px; box-shadow: 0 10px 40px #1d1c181f; padding-bottom: 36px; margin-bottom: 34px; overflow: hidden }
+.tale-page > header { position: relative; min-height: 440px; display: flex; align-items: flex-end; background: #14232a }
+.tale-page > header img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25% }
+.tale-page > header div { position: relative; width: 100%; padding: 110px clamp(18px, 6vw, 80px) 28px; background: linear-gradient(transparent, #14232ae0 42%, #14232af5); color: #fff8ee }
+.tale-page > header h2 { font-size: clamp(32px, 5vw, 58px); line-height: 1.06; margin: 0 0 10px; max-width: 18ch }
+.tale-page > header .kicker { color: #ffb3a3 }
+#stories .tale-page > header .lead { margin: 0; max-width: 50ch }
+.taletext, .tale-page > h3, .tale-page > .faces, .tale-page > .nav { max-width: 720px; margin-inline: auto; padding-inline: 18px }
+.taletext { font: 20px/1.7 var(--serif); padding-top: 26px }
+.taletext h3 { font: 700 29px/1.2 var(--serif); margin: 38px 0 10px }
+.taletext p { margin: 0 0 16px }
+.taletext li { margin-bottom: 6px }
+figure { margin: 28px 0 }
+figure img { display: block; width: 100%; max-height: 620px; object-fit: contain; background: #0000000a }
+figcaption { font: 15px/1.45 "Alegreya Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; color: var(--soft); margin-top: 8px }
+.tale-page > h3 { margin-top: 30px; margin-bottom: 14px }
+.faces.small { grid-template-columns: repeat(auto-fill, minmax(130px, 150px)) }
+.tale-page > .nav { margin-top: 32px }
+
+/* Map */
+.mapdyn { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 12px }
+.mapdyn button { flex: none; background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; padding: 0 13px }
+.mapdyn [aria-pressed=true] { background: var(--seal); border-color: var(--seal); color: #fff8ee }
+.mapbox { position: relative; border: solid #d8c9a3; border-width: 16px 10px; outline: 1px solid #8d7a4d66; box-shadow: 0 10px 40px #1d1c1830; background: #c3d3cf }
+#chart { display: block; width: 100%; height: min(66vh, 640px); touch-action: none; cursor: grab; user-select: none }
+#chart:active { cursor: grabbing }
+.land { fill: #efe5ca; stroke: #7e8f86; stroke-width: calc(var(--unit) * 1.2px) }
+.river { fill: none; stroke: #7fa6b0; stroke-width: calc(var(--unit) * 1.4px); stroke-linejoin: round }
+.lake { fill: #c3d3cf; stroke: #7fa6b0; stroke-width: calc(var(--unit) * .8px) }
+.ranges path { fill: #c9bf9f; stroke: #6d6a55; stroke-width: calc(var(--unit) * 1.1px); stroke-linejoin: round; opacity: .75 }
+.names text { font: 14px var(--serif); font-style: italic; fill: #3f6570; paint-order: stroke; stroke: #ffffff90; stroke-width: 3px }
+.names .hill text { fill: #67614a }
+.route { fill: none; stroke: #a5552a; stroke-width: calc(var(--unit, 1) * 3px); stroke-dasharray: calc(var(--unit, 1) * 9px) calc(var(--unit, 1) * 6px); stroke-linecap: round; stroke-linejoin: round }
+.chosen .route { stroke: #b02a1c; stroke-width: calc(var(--unit) * 5px); animation: walk 1.2s linear infinite }
+@keyframes walk { to { stroke-dashoffset: calc(var(--unit) * -15px) } }
+.hit { fill: transparent; stroke: none; cursor: pointer }
+#routes .hit { fill: none; stroke: transparent; stroke-width: calc(var(--unit) * 18px); pointer-events: stroke }
+.mark { cursor: pointer }
+.mark path, .mark circle:not(.hit) { fill: #173f52; stroke: #fffdf6; stroke-width: 1.6px }
+.mark.capital path { fill: #b02a1c }
+.mark .dot { fill: #fffdf6 !important; stroke: none !important }
+.mark.site path { fill: #2c6a58 }
+.mark .cross { fill: none; stroke: #1d1c18; stroke-width: 3.6px; stroke-linecap: round }
+.mark text { font: 600 15px var(--serif); fill: #1d1c18; paint-order: stroke; stroke: #fffdf6e8; stroke-width: 4px; stroke-linejoin: round }
+.mark.capital text { font-weight: 700 }
+.mark.chosen > path:not(.cross), .mark.chosen > circle:not(.hit):not(.dot) { stroke: #ffc34d; stroke-width: 3.5px }
+.mapbuttons { position: absolute; right: 12px; top: 12px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px }
+.mapbuttons button { background: #fffdf6f2; color: #1d1c18; border: 1px solid #a79f87; border-radius: 4px; min-width: 44px; padding: 0 12px }
+#mapcard { position: absolute; left: 12px; bottom: 12px; width: min(330px, calc(100% - 24px)); background: #fffdf6f7; color: #1d1c18; border-radius: 4px; box-shadow: 0 12px 34px #1d1c1850; padding: 16px 18px }
+#mapcard h3 { font: 700 23px/1.15 var(--serif); margin: 0 36px 0 0 }
+#mapcard p { margin: 4px 0 8px }
+#mapcard .when { color: #b02a1c }
+#mapcard a { color: #1c5573; display: inline-flex; min-height: 44px; align-items: center }
+#mapcard button { position: absolute; right: 4px; top: 4px; border: 0; background: none; color: #1d1c18; font-size: 24px; width: 44px }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 14px 0 6px }
+.legend label { display: flex; align-items: center; gap: 7px; min-height: 44px; cursor: pointer }
+.legend input { width: 20px; min-height: 20px; accent-color: var(--seal) }
+.legend svg { width: 22px; height: 22px }
+#maplist section { margin-top: 18px }
+#maplist div { display: flex; flex-wrap: wrap; gap: 6px }
+#maplist button { background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; padding: 0 12px }
+#maplist button:hover { border-color: var(--seal) }
+#maplist span { color: var(--soft); font-size: 15px }
+
+@media (max-width: 900px) {
+  .day { grid-template-columns: minmax(0, 1fr) }
+  .daypoem { border-block: 1px solid var(--line); padding: 18px 0 }
+}
+@media (max-width: 760px) {
+  .dayhead h2, #stories > h2, #map > h2 { font-size: 34px }
+  .storycard { grid-template-columns: minmax(0, 1fr) }
+  .storylist .storycard:first-child .pic, .storycard .pic { min-height: 210px }
+  .storylist .storycard:first-child b, .storycard b { font-size: 26px }
+  .tale-page > header { min-height: 380px }
+  .taletext { font-size: 19px }
+  #chart { height: 46vh }
+}

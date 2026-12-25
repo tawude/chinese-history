@@ -28,12 +28,21 @@ python3 server.py
 | `my_people.csv`、`my_objects.csv` | 空表，用来添加您自己的人物和文物 |
 | `dynasties.csv`、`reigns.csv` | 朝代与年号。新朝代只能加在末尾，因为其他文件按位置引用 |
 | `site/pages.js` | 不是表格：菜单，以及“网站介绍”“使用指南”“联系与参与”三页的文字 |
+| `daily.csv`、`poems.csv` | “今日历史”：有确切日期的事件（`month` 月、`day` 日、`year` 年），以及轮流显示的诗 |
+| `places.csv`、`routes.csv` | 地图：带经纬度的地点，以及由坐标点组成的路线。`kind` 为 capital、city、battle 或 site |
+| `stories/`、`story_images.csv` | 历史故事及其图片 |
 | `houses.csv`、`rulers.csv` | “历代帝王”栏目：各王朝，以及每位君主的姓名、年代、年号、陵墓与画像。`wiki` 是英文维基百科条目名，`image` 是画像 |
 | `terms.csv` | 常见文物名称与材质的中文译名 |
 | `paintings.csv` | 各时期所配的画。图片放在 `site/art/` |
 | `checks.csv` | 原指南中存疑之处 |
 
-帝王画像默认由读者的浏览器从维基共享资源加载。若要存到本站，请打开 Actions > Save emperor portraits > Run workflow，或运行 `python3 tools/fetch_portraits.py`。
+### 添加故事
+
+在 `content/stories/` 新建两个文件，例如 `marco-polo.en.md` 与 `marco-polo.zh.md`。开头几行写 `title`、`intro`、`years`（起止年份，公元前用负数）、`image`，还可写 `rulers`、`search`、`place`、`route`。空一行后写正文，段落之间空行。`## ` 为小标题，`- ` 为列表，`*文字*` 为斜体，`[文字](https://网址)` 为链接，`![说明](key)` 显示 `story_images.csv` 中的图片。
+
+### 图片
+
+帝王画像与故事图片默认由读者的浏览器从维基共享资源加载。若要存到本站，请打开 Actions > Save pictures > Run workflow，或运行 `python3 tools/fetch_portraits.py`。
 
 年份为整数，公元前用负数（`-221`）。`type` 必须是 `build.py` 中 `TYPES` 所列的名称之一。`guide_entries` 的 `note_zh`（中文说明）大多还是空的，很适合作为第一次参与的工作。
 

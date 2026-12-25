@@ -28,6 +28,9 @@ The content is in `content/`, as spreadsheets in CSV format. Edit them in one of
 | `my_people.csv`, `my_objects.csv` | Empty. Add your own people and objects here |
 | `dynasties.csv`, `reigns.csv` | Dates. Add new dynasties only at the end: other files refer to them by position |
 | `site/pages.js` | Not a table: the menu, and the words of Introduction, How to use and Contact |
+| `daily.csv`, `poems.csv` | On this day: dated events (`month`, `day`, `year`), and the poems shown in turn |
+| `places.csv`, `routes.csv` | The map: marks with latitude and longitude, and routes as a list of points. `kind` is capital, city, battle or site |
+| `stories/`, `story_images.csv` | The stories, and the pictures they use |
 | `houses.csv`, `rulers.csv` | The emperors section: ruling houses, and each ruler's names, dates, eras, tomb and portrait. `wiki` is the title of the English Wikipedia article, `image` the portrait |
 | `terms.csv` | Chinese for common museum titles and materials |
 | `paintings.csv` | Which painting hangs behind each period. Put your own pictures in `site/art/` |
@@ -37,7 +40,13 @@ Years are whole numbers, and years BCE are negative (`-221`). `type` must be one
 
 ## Change the paintings
 
-Emperors' portraits load from Wikimedia Commons in the reader's browser. To keep copies on the site, open Actions > Save emperor portraits > Run workflow, or run `python3 tools/fetch_portraits.py`.
+### Adding a story
+
+Make two files in `content/stories/`, such as `marco-polo.en.md` and `marco-polo.zh.md`. Each begins with lines for `title`, `intro`, `years` (first and last year, minus for BCE) and `image`, and if you like `rulers`, `search`, `place` and `route`. After an empty line comes the text, with empty lines between paragraphs. `## ` starts a heading, `- ` a list, `*words*` slants, `[words](https://address)` links, and `![caption](key)` shows a picture from `story_images.csv`.
+
+### Pictures
+
+Emperors' portraits and story pictures load from Wikimedia Commons in the reader's browser. To keep copies on the site, open Actions > Save pictures > Run workflow, or run `python3 tools/fetch_portraits.py`.
 
 Each period has a wide picture, such as `site/art/tang.webp`, and a square one for the gallery, `tang-small.webp`. Replace both and correct the credit in `paintings.csv`. `home` hangs on the front page and `book` in the reading room. `mist` is the page background: change its address in `style.css` too. Use only pictures you have the right to use.
 

@@ -48,12 +48,17 @@ def save_table(table, rows, expected):
         if expected != version(table):
             return 409, {"error": "Someone else changed this table. Reload it and make your change again."}
         data = {t: build.read_table(t) for t in build.TABLES}
+        images = {row["key"] for row in (clean if table == "story_images" else data["story_images"])}
+        rulers = {row["id"] for row in (clean if table == "rulers" else data["rulers"])}
         data[table] = clean
         keys = {row["key"] for row in data["dynasties"]}
         problems = [p for t, r in data.items() for p in build.check_table(t, r, keys)] + build.check_rulers(data)
+        try:
+            data["stories"] = build.read_stories(build.CONTENT / "stories", images, rulers)
+        except build.ContentError as error:
+            problems += error.problems
         if problems:
             return 422, {"error": "Not saved. Fix these first.", "problems": problems[:50]}
-        result = build.build(data)
         BACKUPS.mkdir(exist_ok=True)
         shutil.copy2(table_path(table), BACKUPS / f"{table}-{time.strftime('%Y%m%d-%H%M%S')}-{secrets.token_hex(2)}.csv")
         text = io.StringIO()
@@ -63,8 +68,7 @@ def save_table(table, rows, expected):
         temporary = table_path(table).with_suffix(".tmp")
         temporary.write_text(text.getvalue(), encoding="utf-8-sig", newline="")
         temporary.replace(table_path(table))
-        build.write(result)
-        build.write(build.build_rulers(data), build.RULERS)
+        build.write_all(data)
         catalogue.cache_clear()
         return 200, {"saved": len(clean), "version": version(table)}
 

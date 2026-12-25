@@ -7,6 +7,7 @@
 Needs Python 3.9 or later and nothing else.
 """
 import csv
+import datetime
 import json
 import re
 import sys
@@ -17,6 +18,8 @@ ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 OUTPUT = ROOT / "site" / "core.json"
 RULERS = ROOT / "site" / "rulers.json"
+EXTRAS = ROOT / "site" / "extras.json"
+LINE = re.compile(r"!\[(.*?)\]\((\w+)\)$")
 
 # The order matters: catalogue files refer to a type by its position here.
 # Add new types at the end, and give each a Chinese name in site/i18n.js.
@@ -45,10 +48,16 @@ TABLES = {
     "houses": "key* dynasty* name_en* name_zh* capital_en capital_zh start end note_en note_zh",
     "rulers": "id* house* name_en* name_zh* personal_en personal_zh title_zh start end reign born died eras_en eras_zh "
               "tomb_en tomb_zh note_en* note_zh* dynasty wiki image image_page image_credit",
+    "daily": "month* day* year* text_en* text_zh* link",
+    "poems": "title_en* title_zh* author_en* author_zh* text_zh* sense_en*",
+    "places": "name_en* name_zh* latitude* longitude* kind* start end note_en* note_zh* dynasties*",
+    "routes": "key* name_en* name_zh* start end dynasties* note_en* note_zh* points*",
+    "story_images": "key* image* image_page* image_credit*",
     "my_people": "name_en* name_zh born died dynasty note_en note_zh link",
     "my_objects": "title_en* title_zh date start end type* holder note_en note_zh link image",
 }
-YEAR_COLUMNS = {"start", "end", "born", "died"}
+YEAR_COLUMNS = {"start", "end", "born", "died", "year"}
+PLACE_KINDS = {"capital", "city", "battle", "site"}
 
 
 class ContentError(Exception):
@@ -91,7 +100,7 @@ def check_table(table, rows, dynasty_keys):
                 problems.append(f"{where}: {first} {a} is later than {last} {b}")
         for column in ("link", "image", "source", "image_page"):
             # A ruler's portrait may also be a file in site/, such as rulers/tang-2.jpg.
-            if table == "rulers" and column == "image" and (ROOT / "site" / row["image"]).is_file():
+            if table in ("rulers", "story_images") and column == "image" and (ROOT / "site" / row["image"]).is_file():
                 continue
             if row.get(column) and not re.match(r"https?://", row[column]):
                 problems.append(f"{where}: {column} must begin with http:// or https://")
@@ -101,6 +110,21 @@ def check_table(table, rows, dynasty_keys):
             problems.append(f"{where}: unknown kind {row['kind']!r}")
         if table == "paintings" and row["file"] and not (ROOT / "site" / row["file"]).is_file():
             problems.append(f"{where}: site/{row['file']} does not exist")
+        if table == "daily" and not problems:
+            try:
+                datetime.date(2024, int(row["month"]), int(row["day"]))
+            except ValueError:
+                problems.append(f"{where}: {row['month']}-{row['day']} is not a day of the year")
+        if table == "places":
+            if row["kind"] not in PLACE_KINDS:
+                problems.append(f"{where}: kind must be one of {', '.join(sorted(PLACE_KINDS))}")
+            try:
+                if not (-90 <= float(row["latitude"]) <= 90 and -180 <= float(row["longitude"]) <= 180):
+                    raise ValueError
+            except ValueError:
+                problems.append(f"{where}: latitude and longitude must be numbers such as 34.27 and 108.90")
+        if table == "routes" and not re.fullmatch(r"(-?[\d.]+,-?[\d.]+;?){2,}", row["points"]):
+            problems.append(f"{where}: points must look like 34.3,108.9;36.1,103.8")
         named = [row["dynasty"]] if row.get("dynasty") else [k for k in row.get("dynasties", "").split(";") if k]
         for key in named:
             if key not in dynasty_keys:
@@ -119,11 +143,46 @@ def check_rulers(data):
     return problems
 
 
+def read_stories(folder, images, rulers):
+    """Stories are text files: name.en.md and name.zh.md. README.md explains the few marks they may use."""
+    stories, problems = {}, []
+    for path in sorted(folder.glob("*.md")):
+        key, language = path.name.split(".")[:2]
+        head, _, body = path.read_text(encoding="utf-8-sig").replace("\r\n", "\n").partition("\n\n")
+        fields = dict(line.split(": ", 1) for line in head.splitlines() if ": " in line)
+        blocks = []
+        for block in filter(None, (b.strip() for b in re.split(r"\n\s*\n", body))):
+            picture = LINE.match(block)
+            if picture:
+                blocks.append(["image", picture[1], picture[2]])
+                if picture[2] not in images:
+                    problems.append(f"stories/{path.name}: picture {picture[2]!r} is not in story_images.csv")
+            elif block.startswith("## "):
+                blocks.append(["h", block[3:]])
+            elif block.startswith("- "):
+                blocks.append(["list", [line[2:] for line in block.splitlines()]])
+            else:
+                blocks.append(["p", " ".join(block.splitlines())])
+        for name in ("title", "intro", "years", "image"):
+            if not fields.get(name):
+                problems.append(f"stories/{path.name}: the line '{name}: ...' is missing at the top")
+        problems += [f"stories/{path.name}: unknown ruler {r!r}" for r in fields.get("rulers", "").split() if r not in rulers]
+        stories.setdefault(key, {})[language] = fields | {"blocks": blocks}
+    problems += [f"stories/{key}: needs both .en.md and .zh.md" for key, both in stories.items() if set(both) != {"en", "zh"}]
+    if problems:
+        raise ContentError(problems)
+    return stories
+
+
 def load_all(folder=CONTENT):
     data = {table: read_table(table, folder) for table in TABLES}
     keys = {row["key"] for row in data["dynasties"]}
     problems = [p for table, rows in data.items() for p in check_table(table, rows, keys)]
     problems += check_rulers(data)
+    try:
+        data["stories"] = read_stories(Path(folder) / "stories", {r["key"] for r in data["story_images"]}, {r["id"] for r in data["rulers"]})
+    except ContentError as error:
+        problems += error.problems
     if problems:
         raise ContentError(problems)
     return data
@@ -220,6 +279,32 @@ def build_rulers(data):
     return houses
 
 
+def build_extras(data):
+    """site/extras.json: the daily page, the map's places and routes, and the stories."""
+    position = {d["key"]: i for i, d in enumerate(data["dynasties"])}
+    numbers = YEAR_COLUMNS | {"month", "day"}
+
+    def tidy(row):
+        kept = {k: int(v) if k in numbers else float(v) if k in ("latitude", "longitude") else v for k, v in row.items() if v}
+        if "dynasties" in kept:
+            kept["dynasties"] = [position[k] for k in kept["dynasties"].split(";")]
+        return kept
+
+    extras = {name: [tidy(r) for r in data[name]] for name in ("daily", "poems", "places", "routes")}
+    extras["images"] = {r["key"]: r for r in data["story_images"]}
+    extras["stories"] = data["stories"]
+    return extras
+
+
+def write_all(data):
+    """Write every file the site reads."""
+    result = build(data)
+    write(result, OUTPUT)
+    write(build_rulers(data), RULERS)
+    write(build_extras(data), EXTRAS)
+    return result
+
+
 def write(result, path=OUTPUT):
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -238,9 +323,8 @@ def main():
     if "--check" in sys.argv:
         print(f"All tables are fine: {len(result['rows'])} records.")
         return 0
-    write(result)
-    write(build_rulers(data), RULERS)
-    print(f"Wrote {OUTPUT.relative_to(ROOT)} with {len(result['rows'])} records and {RULERS.relative_to(ROOT)} with {len(data['rulers'])} rulers.")
+    write_all(data)
+    print(f"Wrote {OUTPUT.relative_to(ROOT)} with {len(result['rows'])} records and {RULERS.relative_to(ROOT)} with {len(data['rulers'])} rulers, and {EXTRAS.relative_to(ROOT)}.")
     return 0
 
 
