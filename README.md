@@ -50,7 +50,7 @@ Make two files in `content/stories/`, such as `marco-polo.en.md` and `marco-polo
 
 ### Visitor counter
 
-`site/counter.js` shows visits at the foot of the page, using the outside service Busuanzi. It does nothing in offline or test copies.
+`site/counter.js` shows visits at the foot of the page, using the outside service Vercount. It does nothing in offline or test copies.
 
 ### Pictures
 

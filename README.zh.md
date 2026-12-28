@@ -46,7 +46,7 @@ python3 server.py
 
 ### 访问统计
 
-`site/counter.js` 在页面底部显示访问量，使用第三方服务“不蒜子”；离线版与测试版不会启用。
+`site/counter.js` 在页面底部显示访问量，使用第三方服务 Vercount；离线版与测试版不会启用。
 
 ### 图片
 
