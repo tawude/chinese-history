@@ -128,6 +128,7 @@ function drawMenu() {
   const entries = list => list.filter(([place]) => place !== "read" || !OFFLINE).map(([place, word]) =>
     `<a href="#${LANG}-${place}"${place === here ? ' aria-current="page"' : ""}>${t(word)}</a>`).join("");
   $("menu").innerHTML = `${entries(MENU)}<div class="more"><button type="button" id="morebutton" aria-expanded="false" aria-controls="moremenu"${MORE.some(([place]) => place === here) ? ' class="here"' : ""}>${t("menuMore")}</button><div id="moremenu">${entries(MORE)}</div></div>`;
+  drawCounter();
   $("reach").innerHTML = t("reach", `<a href="mailto:${EMAIL}">${EMAIL}</a>`, `${DOUYIN.name} (${DOUYIN.id})`);
   document.querySelector(".brand").href = `#${LANG}-home`;
   const entry = [...MENU, ...MORE].find(([place]) => place === here);

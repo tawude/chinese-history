@@ -707,6 +707,7 @@ async function startArchive() {
   connectToday();
   connectStories();
   connectMap();
+  countVisit(); // at once, so that a reader on a slow line is counted too
   const hot = window.claude?.hot;
   hot?.snapshot(() => ({ state }));
   const begin = async kept => {

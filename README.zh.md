@@ -44,6 +44,10 @@ python3 server.py
 
 `python3 tools/add_books.py 文件夹` 可把整部书加入书库，格式见该文件开头。
 
+### 访问统计
+
+`site/counter.js` 在页面底部显示访问量，使用第三方服务“不蒜子”；离线版与测试版不会启用。
+
 ### 图片
 
 帝王画像与故事图片默认由读者的浏览器从维基共享资源加载。若要存到本站，请打开 Actions > Save pictures > Run workflow，或运行 `python3 tools/fetch_portraits.py`。

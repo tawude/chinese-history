@@ -48,6 +48,10 @@ Make two files in `content/stories/`, such as `marco-polo.en.md` and `marco-polo
 
 `python3 tools/add_books.py folder` adds whole books to the reading room. The top of that file shows the format.
 
+### Visitor counter
+
+`site/counter.js` shows visits at the foot of the page, using the outside service Busuanzi. It does nothing in offline or test copies.
+
 ### Pictures
 
 Emperors' portraits and story pictures load from Wikimedia Commons in the reader's browser. To keep copies on the site, open Actions > Save pictures > Run workflow, or run `python3 tools/fetch_portraits.py`.
