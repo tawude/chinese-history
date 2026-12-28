@@ -31,6 +31,14 @@ class BuildTest(unittest.TestCase):
         data["rulers"][2]["house"] = "nowhere"
         self.assertEqual(len(build.check_rulers(data)), 2)
 
+    def test_every_ruler_can_be_read_about(self):
+        data = build.load_all()
+        for house in build.build_rulers(data):
+            for ruler in house["rulers"]:
+                self.assertGreaterEqual(sum(map(len, ruler["sources"].values())), 1, ruler["id"])
+        data["ruler_sources"][0]["ref"] = "明史|no such chapter"
+        self.assertEqual(len(build.check_ruler_sources(data)), 1)
+
     def test_extras(self):
         extras = build.build_extras(build.load_all())
         self.assertGreater(len(extras["daily"]), 200)

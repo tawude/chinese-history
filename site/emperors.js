@@ -31,9 +31,33 @@ function prepareRulers(data) {
   }));
 }
 
-const wikipedia = (ruler, language) => language === "zh"
-  ? `https://zh.wikipedia.org/w/index.php?search=${encodeURIComponent(ruler.personal_zh?.split("·").pop() && ruler.name_zh.length < 3 ? `${ruler.name_zh} ${ruler.personal_zh}` : ruler.name_zh)}`
-  : `https://en.wikipedia.org/wiki/${encodeURIComponent((ruler.wiki || ruler.name_en).replace(/ /g, "_"))}`;
+/** The Wikipedia article. A "-" in the wiki column means that English has none, so the Chinese one is used. */
+const wikipedia = (ruler, language) => {
+  const chinese = ruler.wiki_zh && (language === "zh" || ruler.wiki === "-");
+  return `https://${chinese ? "zh" : "en"}.wikipedia.org/wiki/${encodeURIComponent((chinese ? ruler.wiki_zh : ruler.wiki || ruler.name_en).replace(/ /g, "_"))}`;
+};
+
+// ---------- Where to read about a ruler
+// The addresses are listed in content/ruler_sources.csv. To add a site, give it an address here, a name in i18n.js and a place in RULER_SOURCES in build.py.
+const RULER_SITES = {
+  chinaknowledge: ref => `http://www.chinaknowledge.de/History/${ref}.html`,
+  chinaknowledge_list: ref => `http://www.chinaknowledge.de/History/${ref}.html`,
+  britannica: ref => `https://www.britannica.com/${ref}`,
+  cbdb: ref => `https://cbdb.fas.harvard.edu/cbdbapi/person.php?id=${ref}`,
+  ctext: ref => `https://ctext.org/datawiki.pl?if=${isChinese() ? "gb" : "en"}&res=${ref}`,
+};
+function readingList(ruler) {
+  const { book = [], web = [], ...sites } = ruler.sources || {};
+  const outside = (address, name, about) => `<li><a href="${esc(address)}" target="_blank" rel="noopener"><b>${esc(name)}</b><span>${esc(about)}</span></a></li>`;
+  const group = (heading, items) => items ? `<h4>${heading}</h4><ul class="sources">${items}</ul>` : "";
+  // The offline copy has no library.
+  const histories = OFFLINE || !book.length ? "" : !library.length ? `<li><span>${t("loadingLibrary")}</span></li>` : book.map(([b, c]) => `<li><button type="button" data-b="${b}" data-c="${c}"><b>${esc(isChinese() ? `《${simplify(library[b][1])}》` : `${library[b][2]} ${library[b][1]}`)}</b>` +
+    `<span>${esc([han(library[b][4]), han(chaptersOf(b)[c].name)].filter(Boolean).join(isChinese() ? "，" : ", "))}</span></button></li>`).join("");
+  const scholars = Object.keys(RULER_SITES).flatMap(site => (sites[site] || []).map(ref => outside(RULER_SITES[site](ref), ...t("rulerSites")[site]))).join("") +
+    web.map(([address, en, zh]) => outside(address, isChinese() ? zh : en, "")).join("");
+  return `<h3>${t("readAbout")}</h3>` + group(t("firstHand"), histories) + group(t("byScholars"), scholars) +
+    group(t("byAnyone"), outside(wikipedia(ruler, LANG), t("wikipediaName"), t(!isChinese() && ruler.wiki === "-" ? "wikipediaChinese" : "wikipediaAbout")));
+}
 
 function reignText(ruler) {
   if (ruler.reign) return isChinese() ? `${ruler.reign.replace(/, /g, "，")}年` : ruler.reign;
@@ -123,17 +147,18 @@ function openRuler(id) {
     `<div class="${chinese ? "o" : "zh"}">${esc(chinese ? ruler.name_en : ruler.name_zh)}</div><p class="tale">${esc(said(ruler, "note"))}</p></div></div>` +
     `<dl>${facts.map(([name, value]) => `<dt>${name}</dt><dd>${esc(value)}</dd>`).join("")}</dl>` +
     (events.length ? `<h3>${t("inThisReign")}</h3><ul class="reignevents">${events.map(([r, i]) => `<li><span>${esc(yearSpan(r))}</span><button type="button" data-event="${i}">${esc(title(r))}</button></li>`).join("")}</ul>` : "") +
+    `<div id="reading" data-ruler="${ruler.id}">${readingList(ruler)}</div>` +
     `<div class="row">` +
     (ruler.start == null ? "" : `<button type="button" data-years="1">${t("allFromReign")}</button>`) +
-    `<a class="go" href="${esc(wikipedia(ruler, LANG))}" target="_blank" rel="noopener">${t("onWikipedia")}</a>` +
     (ruler.image_page ? `<a class="pic" href="${esc(ruler.image_page)}" target="_blank" rel="noopener">${t("aboutPicture")}</a>` : "") + "</div>" +
     `<div class="row turn">${before ? `<button type="button" data-ruler="${before.id}">${esc(t("before", said(before, "name")))}</button>` : ""}` +
     `${after ? `<button type="button" data-ruler="${after.id}">${esc(t("after", said(after, "name")))}</button>` : ""}</div>` +
     `<p class="o">${ruler.image ? `${t("pictureCredit", esc(ruler.image_credit || ""))} ` : ""}${t("portraitNote")}</p>`;
   $("dt").onclick = event => {
-    const { ruler: next, event: record, years } = event.target.closest("button")?.dataset || {};
+    const { ruler: next, event: record, years, b, c } = event.target.closest("button")?.dataset || {};
     if (next) openRuler(next);
     else if (record) openRecord(Number(record));
+    else if (b) { $("dlg").close(); openText(Number(b), Number(c)); writeAddress(); $("rd").scrollIntoView(); }
     else if (years) {
       Object.assign(state, emptyState(), { y1: ruler.start, y2: ruler.end, dyn: [ruler.dyn], so: "p" });
       $("dlg").close();
@@ -146,6 +171,12 @@ function openRuler(id) {
   if (!$("dlg").open) $("dlg").showModal();
   $("dlg").scrollTop = 0;
   if (state.kind === "emperors") writeAddress(id);
+}
+
+/** The library arrives after the rulers, so fill in the window of a ruler who is already open. */
+function libraryArrived() {
+  const box = $("reading");
+  if (box) box.innerHTML = readingList(rulerById[box.dataset.ruler]);
 }
 
 function connectEmperors() {

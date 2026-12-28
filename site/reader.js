@@ -15,6 +15,8 @@ const STANDARD_HISTORIES = new Set(("史记 汉书 后汉书 三国志 晋书 �
   "旧五代史 新五代史 宋史 辽史 金史 元史 明史 清史稿 资治通鉴 续资治通鉴").split(" "));
 
 const textAddress = n => `t/${String(n).padStart(3, "0")}.json`;
+/** Some texts came with pieces of web page code in them. */
+const withoutCode = text => text.replace(/<br\s*\/?>/gi, "\n").replace(/<\/?(strong|span|a|em)\b[^<>]*>/gi, "");
 async function textFile(n) {
   if (files.has(n)) return files.get(n);
   const response = await fetch(textAddress(n));
@@ -97,7 +99,7 @@ async function openText(b, c, words) {
   const mine = ++request;
   $("tx").innerHTML = `<small>${t("loading")}</small>`;
   let text;
-  try { text = (await textFile(chapter.file))[chapter.place][1]; } catch {
+  try { text = (await textFile(chapter.file))[chapter.place][1]; text = withoutCode(text); } catch {
     if (mine === request) $("tx").innerHTML = `<small>${t("chapterFailed")}</small>`;
     return;
   }
@@ -142,7 +144,7 @@ async function searchTexts(words) {
       if (mine !== searchRun) return;
       let html = "";
       for (const { b, c, place, name } of chaptersByFile.get(n)) {
-        const text = data[place][1], found = [...text.matchAll(find)];
+        const text = withoutCode(data[place][1]), found = [...text.matchAll(find)];
         if (!found.length) continue;
         matches += found.length;
         if (listed++ >= 300) continue;

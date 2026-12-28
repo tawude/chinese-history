@@ -279,6 +279,14 @@ footer summary { cursor: pointer; display: flex; align-items: center; font-weigh
 .reignevents button { background: none; border: 0; padding: 8px 0; text-align: left }
 .reignevents button:hover { color: var(--seal) }
 #dt .pic { display: inline-flex; align-items: center; min-height: 48px; padding: 0 6px }
+#dt h4 { margin: 14px 0 6px; font-size: 15px; font-weight: 600; color: var(--soft) }
+.sources { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px }
+.sources a, .sources button { display: block; width: 100%; height: 100%; min-height: 48px; padding: 9px 13px; text-align: left; text-decoration: none; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 4px }
+.sources a:hover, .sources button:hover { border-color: var(--seal) }
+.sources b { display: block; line-height: 1.3 }
+.sources a b { color: var(--seal) }
+.sources span { display: block; font-size: 14px; line-height: 1.4; color: var(--soft) }
+#reading + .row { margin-top: 18px }
 #dt .turn { margin-top: 12px; justify-content: space-between }
 @media (max-width: 760px) {
   .faces { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 16px 12px }

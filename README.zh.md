@@ -31,7 +31,8 @@ python3 server.py
 | `daily.csv`、`poems.csv` | “今日历史”：有确切日期的事件（`month` 月、`day` 日、`year` 年），以及轮流显示的诗 |
 | `places.csv`、`routes.csv` | 地图：带经纬度的地点，以及由坐标点组成的路线。`kind` 为 capital、city、battle 或 site |
 | `stories/`、`story_images.csv` | 历史故事及其图片 |
-| `houses.csv`、`rulers.csv` | “历代帝王”栏目：各王朝，以及每位君主的姓名、年代、年号、陵墓与画像。`wiki` 是英文维基百科条目名，`image` 是画像 |
+| `houses.csv`、`rulers.csv` | “历代帝王”栏目：各王朝，以及每位君主的姓名、年代、年号、陵墓与画像。`wiki`、`wiki_zh` 是英文和中文维基百科条目名（没有则填 `-`），`image` 是画像 |
+| `ruler_sources.csv` | 每位君主的阅读来源，一行一条。`book` 的 `ref` 是本站书库的书名与篇名，如 `明史\|本纪 · 卷一`；`web` 的 `ref` 可填任何网址，并填写 `label_en` 和 `label_zh` |
 | `terms.csv` | 常见文物名称与材质的中文译名 |
 | `paintings.csv` | 各时期所配的画。图片放在 `site/art/` |
 | `checks.csv` | 原指南中存疑之处 |

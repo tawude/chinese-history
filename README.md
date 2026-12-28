@@ -31,7 +31,8 @@ The content is in `content/`, as spreadsheets in CSV format. Edit them in one of
 | `daily.csv`, `poems.csv` | On this day: dated events (`month`, `day`, `year`), and the poems shown in turn |
 | `places.csv`, `routes.csv` | The map: marks with latitude and longitude, and routes as a list of points. `kind` is capital, city, battle or site |
 | `stories/`, `story_images.csv` | The stories, and the pictures they use |
-| `houses.csv`, `rulers.csv` | The emperors section: ruling houses, and each ruler's names, dates, eras, tomb and portrait. `wiki` is the title of the English Wikipedia article, `image` the portrait |
+| `houses.csv`, `rulers.csv` | The emperors section: ruling houses, and each ruler's names, dates, eras, tomb and portrait. `wiki` and `wiki_zh` are the titles of the English and Chinese Wikipedia articles (`-` for none), `image` the portrait |
+| `ruler_sources.csv` | Where to read about each ruler, one source per row. For `book`, `ref` is a title and chapter in the library, such as `明史\|本纪 · 卷一`. For `web` it is any address, with `label_en` and `label_zh` |
 | `terms.csv` | Chinese for common museum titles and materials |
 | `paintings.csv` | Which painting hangs behind each period. Put your own pictures in `site/art/` |
 | `checks.csv` | Doubtful points in the original guide |

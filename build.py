@@ -47,7 +47,8 @@ TABLES = {
     "paintings": "place* file* museum_en* museum_zh* note_en note_zh",
     "houses": "key* dynasty* name_en* name_zh* capital_en capital_zh start end note_en note_zh",
     "rulers": "id* house* name_en* name_zh* personal_en personal_zh title_zh start end reign born died eras_en eras_zh "
-              "tomb_en tomb_zh note_en* note_zh* dynasty wiki image image_page image_credit",
+              "tomb_en tomb_zh note_en* note_zh* dynasty wiki wiki_zh image image_page image_credit",
+    "ruler_sources": "ruler* site* ref* label_en label_zh",
     "daily": "month* day* year* text_en* text_zh* link",
     "poems": "title_en* title_zh* author_en* author_zh* text_zh* sense_en*",
     "places": "name_en* name_zh* latitude* longitude* kind* start end note_en* note_zh* dynasties*",
@@ -57,6 +58,9 @@ TABLES = {
     "my_objects": "title_en* title_zh date start end type* holder note_en note_zh link image",
 }
 YEAR_COLUMNS = {"start", "end", "born", "died", "year"}
+# Where a ruler can be read about. For "book", ref is a title and chapter in the library: 明史|本纪 · 卷一.
+# For "web" it is a full address, with label_en and label_zh. The rest are pages on the sites named in site/emperors.js.
+RULER_SOURCES = {"book", "chinaknowledge", "chinaknowledge_list", "britannica", "cbdb", "ctext", "web"}
 PLACE_KINDS = {"capital", "city", "battle", "site"}
 
 
@@ -143,6 +147,31 @@ def check_rulers(data):
     return problems
 
 
+def library_chapters():
+    """Every chapter in the library, as {(title, chapter): (book, its number in that book)}, counting from 0."""
+    chapters = {}
+    for b, book in enumerate(json.loads((ROOT / "site" / "lib.json").read_text(encoding="utf-8"))):
+        names = [name for part in book[5] for name in part[2]]
+        for c, name in enumerate(names):
+            chapters.setdefault((book[1], name), (b, c))
+    return chapters
+
+
+def check_ruler_sources(data):
+    problems, ids, chapters = [], {row["id"] for row in data["rulers"]}, library_chapters()
+    for number, row in enumerate(data["ruler_sources"], 2):
+        where = f"ruler_sources.csv row {number}"
+        if row["ruler"] not in ids:
+            problems.append(f"{where}: unknown ruler {row['ruler']!r}")
+        if row["site"] not in RULER_SOURCES:
+            problems.append(f"{where}: site must be one of {', '.join(sorted(RULER_SOURCES))}")
+        elif row["site"] == "book" and tuple(row["ref"].split("|")) not in chapters:
+            problems.append(f"{where}: the library has no chapter {row['ref']!r}")
+        elif row["site"] == "web" and not (re.match(r"https?://", row["ref"]) and row["label_en"] and row["label_zh"]):
+            problems.append(f"{where}: a web source needs an address in ref, and label_en and label_zh")
+    return problems
+
+
 def read_stories(folder, images, rulers):
     """Stories are text files: name.en.md and name.zh.md. README.md explains the few marks they may use."""
     stories, problems = {}, []
@@ -180,7 +209,7 @@ def load_all(folder=CONTENT):
     data = {table: read_table(table, folder) for table in TABLES}
     keys = {row["key"] for row in data["dynasties"]}
     problems = [p for table, rows in data.items() for p in check_table(table, rows, keys)]
-    problems += check_rulers(data)
+    problems += check_rulers(data) + check_ruler_sources(data)
     try:
         data["stories"] = read_stories(Path(folder) / "stories", {r["key"] for r in data["story_images"]}, {r["id"] for r in data["rulers"]})
     except ContentError as error:
@@ -269,13 +298,17 @@ def build(data, folder=CONTENT):
 def build_rulers(data):
     """site/rulers.json: the ruling houses, each with its rulers in order. Field names are the column names."""
     position = {d["key"]: i for i, d in enumerate(data["dynasties"])}
+    chapters, sources = library_chapters(), {}
+    for s in data["ruler_sources"]:
+        entry = {"book": lambda: list(chapters[tuple(s["ref"].split("|"))]), "web": lambda: [s["ref"], s["label_en"], s["label_zh"]]}.get(s["site"], lambda: s["ref"])()
+        sources.setdefault(s["ruler"], {}).setdefault(s["site"], []).append(entry)
     houses = []
     for h in data["houses"]:
         rulers = []
         for r in data["rulers"]:
             if r["house"] == h["key"]:
                 kept = {k: (int(v) if k in YEAR_COLUMNS else v) for k, v in r.items() if v and k not in ("house", "dynasty")}
-                rulers.append(kept | {"dyn": position[r["dynasty"] or h["dynasty"]]})
+                rulers.append(kept | {"dyn": position[r["dynasty"] or h["dynasty"]], "sources": sources.get(r["id"], {})})
         house = {k: (int(v) if k in YEAR_COLUMNS else v) for k, v in h.items() if v and k != "dynasty"}
         houses.append(house | {"dyn": position[h["dynasty"]], "rulers": rulers})
     return houses

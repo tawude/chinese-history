@@ -182,7 +182,7 @@ async function loadEverything() {
   loadFile("map").then(data => { ground = data; drawMapPage(); }).catch(() => { failedParts++; });
   if (state.kind === "emperors") drawEmperors();
   if (openRulerAtStart) openRuler(openRulerAtStart);
-  if (!OFFLINE) await load("lib", prepareLibrary);
+  if (!OFFLINE) { await load("lib", prepareLibrary); libraryArrived(); }
   if (state.kind === "read") openText(...reading);
   await load("cma");
   await load("more");
