@@ -18,12 +18,23 @@ function countVisit() {
     if (visitors > 0 && views > 0) visits = [visitors, views];
     drawCounter();
   };
+  askCounter(3);
+}
+
+/** Ask the service, which sometimes drops a request, up to this many times. */
+function askCounter(tries) {
+  let settled = false;
   const script = document.createElement("script");
+  const failed = () => {
+    if (settled || Array.isArray(visits)) return;
+    settled = true;
+    if (tries > 1) setTimeout(askCounter, 3000, tries - 1);
+    else { visits = "blocked"; drawCounter(); }
+  };
   script.async = true;
   script.referrerPolicy = "no-referrer-when-downgrade"; // the service tells sites apart by their address
-  script.src = "https://busuanzi.ibruce.info/busuanzi?jsonpCallback=countedVisit";
-  const failed = () => { visits ||= "blocked"; drawCounter(); };
+  script.src = `https://busuanzi.ibruce.info/busuanzi?jsonpCallback=countedVisit&try=${tries}`;
   script.onerror = failed;
-  setTimeout(failed, 25000);
+  setTimeout(failed, 15000);
   document.head.append(script);
 }
